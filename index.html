@@ -503,7 +503,7 @@
           <h6 class="text-gold mb-3">Company</h6>
           <ul class="list-unstyled small">
             <li class="mb-1"><a href="#about-protocols" class="text-white-50 text-decoration-none">About</a></li>
-            <li class="mb-1"><a href="Privacy-Policy" class="text-white-50 text-decoration-none">Privacy</a></li>
+            <li class="mb-1"><a href="privacy-policy.html" class="text-white-50 text-decoration-none">Privacy</a></li>
             <li class="mb-1"><a href="affiliate-disclosure.html" class="text-white-50 text-decoration-none">Affiliate Disclosure</a></li>
           </ul>
         </div>
@@ -565,7 +565,7 @@
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <p class="small opacity-75">Pay securely via M-PESA STK Push simulation. You will receive a prompt on your phone.</p>
+          <p class="small opacity-75">Pay KES 499 by M-PESA. A payment prompt will be sent to your phone; access is unlocked only after Safaricom confirms payment.</p>
           <form id="mpesaForm" onsubmit="return handleMpesa(event)">
             <div class="mb-3">
               <label class="form-label small">Phone (2547XXXXXXXX)</label>
@@ -623,22 +623,52 @@
     });
     function closeExit() { document.getElementById('exitPopup').style.display = 'none'; }
 
-    // M-PESA simulation + conversion
-    function handleMpesa(e) {
+    // M-PESA: unlock only after a successful server-side Daraja query.
+    async function handleMpesa(e) {
       e.preventDefault();
-      const phone = document.getElementById('mpesaPhone').value;
+      const phone = document.getElementById('mpesaPhone').value.trim();
       const status = document.getElementById('mpesaStatus');
+      const button = document.querySelector('#mpesaForm button[type="submit"]');
       status.style.display = 'block';
-      status.innerHTML = '<span class="text-info">Sending STK Push to ' + phone + '...</span>';
-      setTimeout(() => {
-        status.innerHTML = '<span class="text-success">Payment successful. Protocol unlocked.</span>';
-        if (typeof gtag === 'function') {
-          gtag('event', 'conversion', { send_to: 'AW-18006354803/purchase' });
-          gtag('event', 'purchase', { value: 499, currency: 'KES', transaction_id: 'MP' + Date.now() });
+      status.textContent = 'Requesting M-PESA prompt…';
+      button.disabled = true;
+      try {
+        const init = await fetch('/api/mpesa-stk', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone })
+        });
+        const data = await init.json();
+        if (!init.ok || !data.accepted || !data.checkoutRequestId) {
+          throw new Error(data.error || 'M-PESA is not available at the moment.');
         }
-        document.getElementById('payment-success').style.display = 'block';
-        setTimeout(() => bootstrap.Modal.getInstance(document.getElementById('paymentModal'))?.hide(), 1800);
-      }, 2200);
+        status.textContent = data.customerMessage || 'Check your phone and enter your M-PESA PIN.';
+        const checkoutRequestId = data.checkoutRequestId;
+        for (let attempt = 0; attempt < 20; attempt++) {
+          await new Promise(resolve => setTimeout(resolve, 3000));
+          const check = await fetch('/api/mpesa-status', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ checkoutRequestId })
+          });
+          const result = await check.json();
+          if (!check.ok) throw new Error(result.error || 'Could not verify payment.');
+          if (result.status === 'paid' && result.verified === true) {
+            status.textContent = 'Payment confirmed by Safaricom. Protocol access is unlocked.';
+            document.getElementById('payment-success').style.display = 'block';
+            if (typeof gtag === 'function') {
+              gtag('event', 'purchase', { value: 499, currency: 'KES', transaction_id: checkoutRequestId });
+            }
+            setTimeout(() => bootstrap.Modal.getInstance(document.getElementById('paymentModal'))?.hide(), 1800);
+            return false;
+          }
+          if (result.status === 'failed') throw new Error(result.message || 'Payment was not completed.');
+          status.textContent = 'Waiting for Safaricom payment confirmation…';
+        }
+        status.textContent = 'Payment is still pending. Do not pay again yet; check your M-PESA messages and retry verification later.';
+      } catch (error) {
+        status.textContent = error.message || 'Payment could not be verified.';
+      } finally {
+        button.disabled = false;
+      }
       return false;
     }
 
