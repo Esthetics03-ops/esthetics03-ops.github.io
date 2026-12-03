@@ -88,7 +88,7 @@ app.post('/api/v1/push-data', requireApiToken, async (req, res) => {
  */
 app.post('/api/sync-engine', async (req, res) => {
     try {
-        const { action, phone, amount } = req.body;
+        const { action } = req.body || {};
 
         if (action === 'trigger_stk') {
             // The legacy route does not contact Safaricom. Fail closed rather than
@@ -100,14 +100,11 @@ app.post('/api/sync-engine', async (req, res) => {
             });
         }
 
-        // Default system status handler for GET/POST sync-engine
-        return res.status(200).json({
+        // Do not report operational readiness without live dependency checks.
+        return res.status(503).json({
             domain: 'https://esthetics03-ops.github.io',
-            systemState: 'SYSTEM READY',
-            activeNodes: 3,
-            masterHubVersion: 'v24.0.0',
-            revenueEngineActive: true,
-            lastReconciliation: new Date().toISOString()
+            systemState: 'NOT_CONFIGURED',
+            message: 'No verified live telemetry or reconciliation source is connected.'
         });
 
     } catch (err) {
@@ -117,13 +114,10 @@ app.post('/api/sync-engine', async (req, res) => {
 });
 
 app.get('/api/sync-engine', async (req, res) => {
-    return res.status(200).json({
+    return res.status(503).json({
         domain: 'https://esthetics03-ops.github.io',
-        systemState: 'SYSTEM READY',
-        activeNodes: 3,
-        masterHubVersion: 'v24.0.0',
-        revenueEngineActive: true,
-        lastReconciliation: new Date().toISOString()
+        systemState: 'NOT_CONFIGURED',
+        message: 'No verified live telemetry or reconciliation source is connected.'
     });
 });
 
