@@ -103,11 +103,10 @@ app.post('/api/sync-engine', async (req, res) => {
         // Default system status handler for GET/POST sync-engine
         return res.status(200).json({
             domain: 'https://esthetics03-ops.github.io',
-            systemState: 'SYSTEM READY',
-            activeNodes: 3,
+            systemState: 'NOT CONFIGURED',
+            activeNodes: 0,
             masterHubVersion: 'v24.0.0',
-            revenueEngineActive: true,
-            lastReconciliation: new Date().toISOString()
+            revenueEngineActive: false
         });
 
     } catch (err) {
@@ -119,11 +118,10 @@ app.post('/api/sync-engine', async (req, res) => {
 app.get('/api/sync-engine', async (req, res) => {
     return res.status(200).json({
         domain: 'https://esthetics03-ops.github.io',
-        systemState: 'SYSTEM READY',
-        activeNodes: 3,
+        systemState: 'NOT CONFIGURED',
+        activeNodes: 0,
         masterHubVersion: 'v24.0.0',
-        revenueEngineActive: true,
-        lastReconciliation: new Date().toISOString()
+        revenueEngineActive: false
     });
 });
 
