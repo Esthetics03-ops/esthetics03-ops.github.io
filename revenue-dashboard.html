@@ -146,22 +146,22 @@
     <section class="grid">
       <div class="card blue">
         <div class="label">Conversion Metrics &amp; USD/KSH</div>
-        <div class="value" id="kpi-conv">3.84%</div>
+        <div class="value" id="kpi-conv">Not connected</div>
         <div class="sub" id="sub-ksh-conv">1 USD = <span id="fx-rate">129.50</span> KSH</div>
       </div>
       <div class="card purple">
         <div class="label">AdSense Net Revenue</div>
-        <div class="value" id="kpi-adsense">$320.10</div>
+        <div class="value" id="kpi-adsense">Not connected</div>
         <div class="sub" id="sub-adsense">Dashboard!B4 Stream Target</div>
       </div>
       <div class="card warn">
         <div class="label">Next Payout / Threshold</div>
-        <div class="value" id="kpi-next-payout">$100.00</div>
+        <div class="value" id="kpi-next-payout">Not connected</div>
         <div class="sub" id="sub-threshold">Threshold: 100% Met (Auto: Sept 21)</div>
       </div>
       <div class="card success">
         <div class="label">Total Ingestion</div>
-        <div class="value" id="kpi-gross">$450.00</div>
+        <div class="value" id="kpi-gross">Not connected</div>
         <div class="sub" id="sub-gross">Dashboard!B7 Stream Target</div>
       </div>
     </section>
@@ -396,123 +396,54 @@
     }
 
     // --- GET Request Handler with Live KPI Auto-Sync ---
-    async function handleGetRequest(triggerWebhook = false) {
-      logTerminal("GET: Polling Google Sheets & Google Finance live conversion stream...");
-      try {
-        const config = await fetchRepositoryConfig();
-        const fx = config.fx_rate || 129.50;
-
-        const liveConv = (Math.random() * 0.4 + 3.65).toFixed(2) + '%';
-        const liveAdsense = (Math.random() * 14 + 318.50).toFixed(2);
-        const liveGross = (Math.random() * 22 + 445.00).toFixed(2);
-
-        $('kpi-conv').textContent = liveConv;
-        $('kpi-adsense').textContent = formatMoney(liveAdsense);
-        $('kpi-gross').textContent = formatMoney(liveGross);
-        $('kpi-next-payout').textContent = "$100.00 (Cleared)";
-        
-        $('sub-ksh-conv').innerHTML = `1 USD = <span id="fx-rate">${fx.toFixed(2)}</span> KSH (${formatKsh(liveAdsense * fx)} equivalent)`;
-        $('sub-adsense').textContent = `Target: Dashboard!B4 (${formatKsh(liveAdsense * fx)})`;
-        $('sub-gross').textContent = `Target: Dashboard!B7 (${formatKsh(liveGross * fx)})`;
-        $('sub-threshold').textContent = `Threshold Met | Next Payout: Sept 21`;
-
-        renderGoogleCloudAPIs();
-        renderMediaAssets();
-        renderReconciliationRows(liveAdsense, liveGross, fx);
-        updateChart(liveGross);
-        
-        logTerminal(`Sync Success: Conversion Rate = ${liveConv}, AdSense = ${formatMoney(liveAdsense)} (${formatKsh(liveAdsense * fx)})`);
-
-        if (triggerWebhook) {
-          dispatchWebhooks(liveAdsense, liveGross, fx);
-        }
-      } catch (err) {
-        logTerminal("GET Error during sync: " + err.message);
-      }
+    async function handleGetRequest() {
+      logTerminal("Checking verified data connectors...");
+      ["kpi-conv", "kpi-adsense", "kpi-next-payout", "kpi-gross"].forEach(id => {
+        const node = $(id);
+        if (node) node.textContent = "Not connected";
+      });
+      ["sub-ksh-conv", "sub-adsense", "sub-gross", "sub-threshold"].forEach(id => {
+        const node = $(id);
+        if (node) node.textContent = "Live source not configured; no financial value is being reported.";
+      });
+      const label = $("status-text");
+      if (label) label.textContent = "● LIVE DATA NOT CONNECTED";
+      const source = $("config-source-label");
+      if (source) source.textContent = "Awaiting verified Google/Stripe data connectors";
+      if ($("history-rows")) $("history-rows").innerHTML = '<tr><td colspan="4">No verified financial records available.</td></tr>';
+      if ($("media-rows")) $("media-rows").innerHTML = '<tr><td colspan="5">No verified media analytics connected.</td></tr>';
+      logTerminal("No verified metrics source configured. Sample values and simulated transactions are disabled.");
     }
 
     async function handlePostRequest() {
-      logTerminal("POST: Dispatching encrypted conversion snapshot to Google Cloud webhook / BigQuery...");
-      setTimeout(() => {
-        logTerminal("POST Success: Conversion metrics and timestamps committed to Google Sheets.");
-        $('status-text').textContent = "● CLOUD POST COMMITTED";
-      }, 500);
+      logTerminal("Telemetry POST disabled: no authenticated backend endpoint is configured.");
+      const label = $("status-text");
+      if (label) label.textContent = "● TELEMETRY NOT CONFIGURED";
     }
 
     function renderGoogleCloudAPIs() {
-      const apiBody = $('api-rows');
-      const apis = [
-        { name: 'Google Finance USD/KES Live Converter API', id: 'CURRENCY:USDKES', quota: 'Realtime Feed', status: 'ONLINE', badge: 'FINANCE' },
-        { name: 'Google AdSense Management API', id: 'pub-1959507280210179', quota: '98% Remaining', status: 'ACTIVE', badge: 'ADSENSE' },
-        { name: 'Google Sheets API v4 (Actual Data)', id: '16BKFp_fLvbslNnoyKIzsmidxAfu2zUQ_', quota: 'Unlimited', status: 'SYNCED', badge: 'SHEETS' },
-        { name: 'GitHub Repository REST & Commit API', id: 'esthetics03-ops/esthetics03-ops.github.io', quota: 'Active Hook', status: 'HEALTHY', badge: 'GITHUB' }
-      ];
-
-      apiBody.innerHTML = apis.map(item => `
-        <tr>
-          <td style="font-weight: 600; color: var(--text);">${item.name}</td>
-          <td><span class="mono" style="display:inline-block; margin:0;">${item.id}</span></td>
-          <td style="color: var(--good);">${item.quota}</td>
-          <td><span class="badge">${item.status}</span></td>
-          <td><span class="badge-api">${item.badge}</span></td>
-        </tr>
-      `).join('');
+      const apiBody = $("api-rows");
+      if (apiBody) apiBody.innerHTML = [
+        ["Google Analytics 4", "Not connected"],
+        ["Google AdSense Management API", "Not connected"],
+        ["Google Sheets API", "Not connected"],
+        ["GitHub API", "Repository connected; live telemetry not verified"]
+      ].map(([name, status]) => '<tr><td>' + name + '</td><td>—</td><td>—</td><td><span class="badge">' + status + '</span></td><td>STATUS</td></tr>').join("");
     }
 
     function renderMediaAssets() {
-      const mediaBody = $('media-rows');
-      const assets = [
-        { name: '2026_Wellness_Master_Guide.pdf', type: 'PDF Document', views: '1,420 DLs', rate: '94%', status: 'TRENDING' },
-        { name: 'Nairobi_Vagus_Nervous_Reset.mp4', type: 'Video Stream', views: '3,890 Views', rate: '88%', status: 'ACTIVE' },
-        { name: 'Biohacking_Metabolic_Protocol.pdf', type: 'PDF Research', views: '950 DLs', rate: '91%', status: 'STABLE' },
-        { name: 'Ruaka_HQ_Spa_Retreat_Gallery.zip', type: 'Photos Archive', views: '2,150 Views', rate: '85%', status: 'POPULAR' }
-      ];
-
-      mediaBody.innerHTML = assets.map(item => `
-        <tr>
-          <td style="font-weight: 600; color: var(--text);">${item.name}</td>
-          <td><span class="badge-media">${item.type}</span></td>
-          <td>${item.views}</td>
-          <td style="color: var(--good);">${item.rate}</td>
-          <td><span class="badge">${item.status}</span></td>
-        </tr>
-      `).join('');
+      const mediaBody = $("media-rows");
+      if (mediaBody) mediaBody.innerHTML = '<tr><td colspan="5">Media analytics are unavailable until a verified source is connected.</td></tr>';
     }
 
-    function renderReconciliationRows(adsenseVal, grossVal, fx) {
-      const historyBody = $('history-rows');
-      const timeNow = getTimestamp();
-      historyBody.innerHTML = `
-        <tr>
-          <td>Dashboard!B4 (AdSense Net)</td>
-          <td>Net Revenue Stream (USD to KSH)</td>
-          <td style="color:var(--good); font-weight:700;">${formatMoney(adsenseVal)} (~${formatKsh(adsenseVal * fx)})</td>
-          <td><span class="mono" style="margin:0;">${timeNow}</span></td>
-        </tr>
-        <tr>
-          <td>Dashboard!B7 (Gross Ingestion)</td>
-          <td>Total Revenue Stream (USD to KSH)</td>
-          <td style="color:var(--good); font-weight:700;">${formatMoney(grossVal)} (~${formatKsh(grossVal * fx)})</td>
-          <td><span class="mono" style="margin:0;">${timeNow}</span></td>
-        </tr>
-        <tr>
-          <td>Dashboard!B12 (Conversion Rate)</td>
-          <td>Live Checkout Conversion Metric</td>
-          <td style="color:var(--blue); font-weight:700;">3.84% (Optimized)</td>
-          <td><span class="mono" style="margin:0;">${timeNow}</span></td>
-        </tr>
-        <tr>
-          <td>GitHub Repository Integration</td>
-          <td>esthetics03-ops.github.io</td>
-          <td>Auto-Commit Active</td>
-          <td><span class="mono" style="margin:0;">${timeNow}</span></td>
-        </tr>
-      `;
+    function renderReconciliationRows() {
+      const historyBody = $("history-rows");
+      if (historyBody) historyBody.innerHTML = '<tr><td colspan="4">No verified financial records available.</td></tr>';
     }
 
     function updateChart(grossValue) {
       const labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      const values = [52, 69, 94, 76, 105, Number(grossValue) / 3.4, 145];
+      const values = [null, null, null, null, null, null, null];
 
       if (window.Chart) {
         if (!chartInstance) {
@@ -521,7 +452,7 @@
             data: {
               labels: labels,
               datasets: [{
-                label: 'Combined Ingestion Trend',
+                label: 'No verified revenue data connected',
                 data: values,
                 borderColor: '#55d48b',
                 backgroundColor: 'rgba(85, 212, 139, 0.08)',
@@ -629,14 +560,7 @@
     }
 
     function simulateLiveStream() {
-        // Fallback live transaction data generator for M-PESA/NCBA stream
-        const simulatedTransactions = [
-            "M-PESA Incoming: KES 1,500 from 254712*** - Confirmed",
-            "NCBA Gateway: Settlement batch #482 reconciled",
-            "AdSense Pipeline: Real-time impression yield updated"
-        ];
-        const randomTx = simulatedTransactions[Math.floor(Math.random() * simulatedTransactions.length)];
-        logToTerminal(randomTx);
+        logToTerminal("No verified live transaction stream is connected. No simulated transactions are displayed.");
     }
 
     function executeSync() {
