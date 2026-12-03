@@ -141,7 +141,7 @@
         terminal.scrollTop = terminal.scrollHeight;
     }
 
-    const API_BASE = window.ESTHETICS_API_BASE || 'https://esthetics03-ops-github-io.vercel.app';
+    const API_BASE = window.ESTHETICS_API_BASE || window.location.origin;
 
     async function initiateSTK() {
         const phone = document.getElementById('phone').value.trim().replace(/\s+/g, '');
