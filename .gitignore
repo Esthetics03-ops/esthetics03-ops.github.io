@@ -1,17 +1,21 @@
-# --- THE ESTHETICS HUB: MASTER SHIELD ---
-
-# Credentials and local secrets
+# Secrets and local configuration (never commit runtime credentials)
+.env
+.env.*
+!.env.example
 credentials.json
-token.json
 client_secret.json
 client_secrets.json
+service-account*.json
+google-credentials*.json
+token*.json
 adsense_auth_token.dat
+*.pem
+*.key
+*.p12
+*.pfx
 google_ads_config.yaml
-.env
-.env.local
-.env.*.local
 
-# Databases and generated data
+# Local databases, generated data and exports
 *.db
 *.sqlite
 *.sqlite3
@@ -20,7 +24,7 @@ outputs/
 *.csv
 *.json_metadata
 
-# Python environments
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
@@ -36,12 +40,20 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 coverage/
+.nyc_output/
 
 # Logs and diagnostics
 *.log
 google_sync_error.log
 analytics_fetch.log
 performance_audit.txt
+
+# Build and temporary output
+dist/
+build/
+temp/
+tmp/
+*.bak
 
 # OS and IDE
 .DS_Store
@@ -51,11 +63,3 @@ Thumbs.db
 *.swp
 *.swo
 *~
-
-# Build and temporary output
-dist/
-build/
-temp/
-tmp/
-*.bak
-.nyc_output/
