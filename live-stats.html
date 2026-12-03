@@ -1,21 +1,9 @@
-<!-- Add this to your admin dashboard page -->
+<!-- Legacy snippet retained for compatibility; no live analytics connector is configured. -->
 <div id="stats-container">
-    <h3>Live Traffic</h3>
-    <p id="active-users">Loading...</p>
+  <h3>Traffic analytics</h3>
+  <p id="active-users" role="status">Live analytics are not connected.</p>
 </div>
-
 <script>
-async function fetchStats() {
-    try {
-        // Replace with your actual Google Cloud Function URL
-        const response = await fetch('https://YOUR_REGION-YOUR_PROJECT.cloudfunctions.net/get-ga-stats');
-        const data = await response.json();
-        document.getElementById('active-users').innerText = `Active Users: ${data.activeUsers}`;
-    } catch (error) {
-        document.getElementById('active-users').innerText = "Unable to fetch data.";
-    }
-}
-// Fetch every 30 seconds
-setInterval(fetchStats, 30000);
-fetchStats();
+  // Do not call an unconfigured cloud-function placeholder or display sample values.
+  window.ESTHETICS_TRAFFIC = Object.freeze({ verified: false, activeUsers: null });
 </script>
