@@ -17,7 +17,7 @@
     ]
   },
   "DATA_ARCHITECT": {
-    "spreadsheet_id": "1qMFHW7YLLILLhscgOwhzUA2NkmEGOV2V",
+    "spreadsheet_id": "16BKFp_fLvbslNnoyKIzsmidxAfu2zUQ_",
     "mappings": {
       "adsense_net": "Dashboard!B4",
       "affiliate_net": "Dashboard!B5",
@@ -29,13 +29,14 @@
     "adsense_pub_id": "pub-1959507280210179",
     "ga4_properties": [
       "G-QCX3G9KSPC",
-      "G-PSW1MY7HB4"
+      "G-PSW1MY7HB4",
+      "G-8T7GHCP436"
     ],
     "search_console_site": "https://esthetics03-ops.github.io/",
     "affiliate_id": "esthetics-hub-affiliate"
   },
   "AUTOMATION_RULES": {
-    "payout_milestone_usd": 1000.00,
+    "payout_milestone_usd": 1000,
     "archive_frequency": "WEEKLY_SUNDAY",
     "reporting_cycle": "MONTHLY_1ST",
     "health_pulse": "HOURLY"
