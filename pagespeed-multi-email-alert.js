@@ -17,7 +17,7 @@ const EMAIL_CONFIG = {
   service: 'gmail',
   auth: {
     user: 'esthetics03@gmail.com',       // Your Gmail
-    pass: 'YOUR_EMAIL_APP_PASSWORD',     // Gmail App Password
+    pass: process.env.GMAIL_APP_PASSWORD,     // Gmail App Password
   }
 };
 
@@ -90,6 +90,9 @@ async function fetchAndSummarize(urlObj) {
 }
 
 async function sendDailyReport() {
+  if (!API_KEY || !EMAIL_CONFIG.auth.user || !EMAIL_CONFIG.auth.pass) {
+    throw new Error('Set GOOGLE_PAGESPEED_API_KEY and GMAIL_APP_PASSWORD in the runtime environment.');
+  }
   let fullSummary = '';
   for (const urlObj of URLS) {
     const summary = await fetchAndSummarize(urlObj);
