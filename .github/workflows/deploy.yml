@@ -19,14 +19,23 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate JSON configuration
-        run: |
-          node -e "JSON.parse(require('fs').readFileSync('config.json', 'utf8'))"
-          node -e "JSON.parse(require('fs').readFileSync('.github/config.json', 'utf8'))"
+      - name: Validate repository, secrets and inline scripts
+        run: node scripts/validate-repo.js
       - name: Validate server-side JavaScript syntax
         run: |
           node --check server.js
+          node --check get-token.js
+          node --check stk_push.js
+          node --check sync-sheets-pipeline.js
+          node --check facebook-github-uploader.js
           node --check functions/metrics.js
           node --check worker.js
-      - name: Check patch whitespace
-        run: git diff --check
+          node --check pagespeed-multi-email-alert.js
+      - name: Validate Vercel API module syntax
+        run: |
+          node --input-type=module --check < api/mpesa-stk.js
+          node --input-type=module --check < api/mpesa-status.js
+          node --input-type=module --check < api/mpesa-callback.js
+          node --input-type=module --check < api/sync-engine.js
+      - name: Validate Python syntax
+        run: python -m py_compile test_api.py update_revenue.py track_payments.py
