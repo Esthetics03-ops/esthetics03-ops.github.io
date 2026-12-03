@@ -55,7 +55,7 @@ if (tracked.status !== 0) {
   }
 }
 
-const htmlFiles = ['index.html', 'revenue-dashboard.html', 'Travel-wellness.html', 'Mental-Wellness-Tech.html'];
+const htmlFiles = ['index.html', 'revenue-dashboard.html', 'Travel-wellness.html', 'Mental-Wellness-Tech.html', 'safari-com-lipa-na-mpesa.html', 'bio-sync-master.html'];
 for (const relative of htmlFiles) {
   const full = path.join(root, relative);
   if (!fs.existsSync(full)) continue;
