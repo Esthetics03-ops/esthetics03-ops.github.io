@@ -17,7 +17,7 @@
     ]
   },
   "DATA_ARCHITECT": {
-    "spreadsheet_id": "16BKFp_fLvbslNnoyKIzsmidxAfu2zUQ_",
+    "spreadsheet_id": null,
     "mappings": {
       "adsense_net": "Dashboard!B4",
       "affiliate_net": "Dashboard!B5",
