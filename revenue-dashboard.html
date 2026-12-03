@@ -308,44 +308,42 @@
 
     // --- Fetch Repository & Live Google Finance FX Rate ---
     async function fetchRepositoryConfig() {
+      logTerminal("Checking exchange-rate service; financial and analytics connectors remain unverified.");
+
+      let fxVal = null;
       try {
-        logTerminal("Fetching live parameters from config.json and Google Finance API...");
-        
-        let fxVal = 129.50;
-        try {
-          const fxRes = await fetch('https://open.er-api.com/v6/latest/USD');
-          if (fxRes.ok) {
-            const fxData = await fxRes.json();
-            if (fxData && fxData.rates && fxData.rates.KES) {
-              fxVal = fxData.rates.KES;
-            }
-          }
-        } catch (e) {
-          console.warn("Using default FX rate fallback");
+        const fxRes = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+        if (!fxRes.ok) throw new Error(`Exchange-rate service returned HTTP ${fxRes.status}`);
+        const fxData = await fxRes.json();
+        if (!fxData || !fxData.rates || !Number.isFinite(Number(fxData.rates.KES))) {
+          throw new Error("Exchange-rate response did not contain a valid KES rate.");
         }
-
-        $('fx-rate').textContent = fxVal.toFixed(2);
-        
-        repositoryConfig = {
-          fx_rate: fxVal,
-          PROJECT_METADATA: { node_id: "amiable-crane-465217-j9", repository: "esthetics03-ops.github.io" },
-          DATA_ARCHITECT: { spreadsheet_id: "16BKFp_fLvbslNnoyKIzsmidxAfu2zUQ_", mappings: { adsense_net: "Dashboard!B4", gross_net: "Dashboard!B7" } }
-        };
-
-        $('node-manifest').textContent = `Node ID: ${repositoryConfig.PROJECT_METADATA.node_id}`;
-        $('config-source-label').textContent = `Pipeline active: ${repositoryConfig.PROJECT_METADATA.repository}`;
-        $('status-text').textContent = "● ALL CLOUD APIS SYNCED";
-        
-        logTerminal(`Google Finance FX Rate loaded: 1 USD = ${fxVal.toFixed(2)} KSH.`);
-        return repositoryConfig;
-      } catch (err) {
-        logTerminal("Warning: Fallback profile loaded from embedded cache.");
-        return {
-          fx_rate: 129.50,
-          PROJECT_METADATA: { node_id: "amiable-crane-465217-j9", repository: "esthetics03-ops.github.io" },
-          DATA_ARCHITECT: { spreadsheet_id: "16BKFp_fLvbslNnoyKIzsmidxAfu2zUQ_" }
-        };
+        fxVal = Number(fxData.rates.KES);
+      } catch (error) {
+        logTerminal("Exchange rate unavailable: " + error.message);
       }
+
+      const fxNode = $('fx-rate');
+      if (fxNode) fxNode.textContent = fxVal === null ? "Not connected" : fxVal.toFixed(2);
+
+      repositoryConfig = {
+        fx_rate: fxVal,
+        PROJECT_METADATA: { node_id: "amiable-crane-465217-j9", repository: "esthetics03-ops.github.io" },
+        DATA_ARCHITECT: { spreadsheet_id: null, mappings: { adsense_net: "Dashboard!B4", gross_net: "Dashboard!B7" } },
+        ANALYTICS_NODES: { connected: false }
+      };
+
+      $('node-manifest').textContent = `Node ID: ${repositoryConfig.PROJECT_METADATA.node_id}`;
+      $('config-source-label').textContent = fxVal === null
+        ? "No verified live data connectors"
+        : "Exchange-rate feed only; Google Sheets and AdSense are not connected";
+      $('status-text').textContent = fxVal === null
+        ? "● LIVE DATA NOT CONNECTED"
+        : "● FX AVAILABLE · FINANCIAL DATA NOT CONNECTED";
+      logTerminal(fxVal === null
+        ? "No live exchange-rate feed is available."
+        : `Exchange rate loaded: 1 USD = ${fxVal.toFixed(2)} KES. Financial metrics remain unavailable.`);
+      return repositoryConfig;
     }
 
     // --- GET Request Handler with Live KPI Auto-Sync ---
