@@ -1,0 +1,9 @@
+<!-- Legacy snippet retained for compatibility; no live analytics connector is configured. -->
+<div id="stats-container">
+  <h3>Traffic analytics</h3>
+  <p id="active-users" role="status">Live analytics are not connected.</p>
+</div>
+<script>
+  // Do not call an unconfigured cloud-function placeholder or display sample values.
+  window.ESTHETICS_TRAFFIC = Object.freeze({ verified: false, activeUsers: null });
+</script>

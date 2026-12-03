@@ -1,0 +1,4 @@
+import type { Metadata } from "next";
+import "./globals.css";
+export const metadata: Metadata = { metadataBase: new URL("https://esthetics03-ops-github-io.vercel.app"), title: { default: "The Esthetics Hub Nairobi | Live Better, Live Longer", template: "%s | The Esthetics Hub Nairobi" }, description: "Evidence-informed wellness, nutrition, mental clarity and longevity resources from The Esthetics Hub Nairobi.", alternates: { canonical: "/" }, openGraph: { type: "website", title: "The Esthetics Hub Nairobi", description: "Live Better, Live Longer.", url: "https://esthetics03-ops-github-io.vercel.app", siteName: "The Esthetics Hub Nairobi", images: ["/g1.png"] }, twitter: { card: "summary_large_image", images: ["/g1.png"] }, robots: { index: true, follow: true } };
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en-KE"><body>{children}</body></html>; }
