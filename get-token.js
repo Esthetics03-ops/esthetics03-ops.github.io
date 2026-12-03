@@ -5,27 +5,32 @@ async function getDarajaAccessToken() {
   const consumerSecret = process.env.MPESA_CONSUMER_SECRET;
   const mode = (process.env.MPESA_ENVIRONMENT || 'sandbox').toLowerCase();
 
-  if (!consumerKey || !consumerSecret || !['sandbox', 'live'].includes(mode)) {
-    throw new Error('Set valid MPESA_CONSUMER_KEY, MPESA_CONSUMER_SECRET and MPESA_ENVIRONMENT variables.');
+  if (!consumerKey || !consumerSecret) {
+    throw new Error('Missing MPESA_CONSUMER_KEY or MPESA_CONSUMER_SECRET environment variables.');
+  }
+  if (!['sandbox', 'live'].includes(mode)) {
+    throw new Error('MPESA_ENVIRONMENT must be sandbox or live.');
   }
 
-  const baseUrl = mode === 'live' ? 'https://api.safaricom.co.ke' : 'https://sandbox.safaricom.co.ke';
-  const auth = Buffer.from(`${consumerKey}:${consumerSecret}`).toString('base64');
-  const response = await axios.get(
-    baseUrl + '/oauth/v1/generate?grant_type=client_credentials',
-    { headers: { Authorization: `Basic ${auth}` } }
-  );
-  const token = response.data.access_token;
+  const base = mode === 'live' ? 'https://api.safaricom.co.ke' : 'https://sandbox.safaricom.co.ke';
+  const auth = Buffer.from(consumerKey + ':' + consumerSecret).toString('base64');
+  const response = await axios.get(base + '/oauth/v1/generate?grant_type=client_credentials', {
+    headers: { Authorization: 'Basic ' + auth },
+    timeout: 15000
+  });
+  const token = response.data && response.data.access_token;
   if (!token) throw new Error('Safaricom did not return an access token.');
-  console.log('Daraja OAuth succeeded. Access token is intentionally not printed.');
+  // Never print or persist the bearer token.
   return token;
 }
 
 if (require.main === module) {
-  getDarajaAccessToken().catch(error => {
-    console.error('Daraja authentication failed:', error.message);
-    process.exitCode = 1;
-  });
+  getDarajaAccessToken()
+    .then(() => console.log('Safaricom authentication succeeded; token was not displayed.'))
+    .catch(error => {
+      console.error('Safaricom authentication failed:', error.message);
+      process.exitCode = 1;
+    });
 }
 
 module.exports = { getDarajaAccessToken };
