@@ -61,12 +61,24 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('consent', 'default', {
-      'ad_storage': 'granted',
-      'ad_user_data': 'granted',
-      'ad_personalization': 'granted',
-      'analytics_storage': 'granted',
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
       'wait_for_update': 500
     });
+    try {
+      if (localStorage.getItem('eh-cookie-consent') === 'accepted') {
+        gtag('consent', 'update', {
+          'ad_storage': 'granted',
+          'ad_user_data': 'granted',
+          'ad_personalization': 'granted',
+          'analytics_storage': 'granted'
+        });
+      }
+    } catch (error) {
+      // Keep consent denied if browser storage is unavailable.
+    }
   </script>
 
   <!-- Google Analytics + Ads (single load) -->
@@ -523,9 +535,10 @@
   </footer>
 
   <!-- Cookie -->
-  <div id="cookieBox">
-    This site uses cookies.
-    <button onclick="document.getElementById('cookieBox').style.display='none'" class="btn btn-sm btn-info ms-2">Okay</button>
+  <div id="cookieBox" role="region" aria-label="Cookie preferences">
+    This site uses optional analytics and advertising cookies. They remain disabled unless you accept.
+    <button type="button" onclick="setCookieConsent(true)" class="btn btn-sm btn-info ms-2">Accept optional cookies</button>
+    <button type="button" onclick="setCookieConsent(false)" class="btn btn-sm btn-outline-light ms-2">Reject optional cookies</button>
   </div>
 
   <!-- Exit Intent -->
@@ -621,6 +634,32 @@
         localStorage.setItem('exitPopupShown', '1');
       }
     });
+    function setCookieConsent(accepted) {
+      const state = accepted ? 'accepted' : 'rejected';
+      try { localStorage.setItem('eh-cookie-consent', state); } catch (error) {}
+      if (typeof gtag === 'function') {
+        const consent = accepted ? 'granted' : 'denied';
+        gtag('consent', 'update', {
+          'ad_storage': consent,
+          'ad_user_data': consent,
+          'ad_personalization': consent,
+          'analytics_storage': consent
+        });
+      }
+      const banner = document.getElementById('cookieBox');
+      if (banner) banner.style.display = 'none';
+    }
+
+    (function restoreCookieChoice() {
+      try {
+        const saved = localStorage.getItem('eh-cookie-consent');
+        if (saved === 'accepted' || saved === 'rejected') {
+          const banner = document.getElementById('cookieBox');
+          if (banner) banner.style.display = 'none';
+        }
+      } catch (error) {}
+    })();
+
     function closeExit() { document.getElementById('exitPopup').style.display = 'none'; }
 
     // M-PESA: unlock only after a successful server-side Daraja query.
