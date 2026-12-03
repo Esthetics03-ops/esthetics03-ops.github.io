@@ -147,12 +147,12 @@
       <div class="card blue">
         <div class="label">Conversion Metrics &amp; USD/KSH</div>
         <div class="value" id="kpi-conv">Not connected</div>
-        <div class="sub" id="sub-ksh-conv">1 USD = <span id="fx-rate">129.50</span> KSH</div>
+        <div class="sub" id="sub-ksh-conv">USD/KES rate: <span id="fx-rate">Not connected</span></div>
       </div>
       <div class="card purple">
         <div class="label">AdSense Net Revenue</div>
         <div class="value" id="kpi-adsense">Not connected</div>
-        <div class="sub" id="sub-adsense">Dashboard!B4 Stream Target</div>
+        <div class="sub" id="sub-adsense">No verified AdSense source connected</div>
       </div>
       <div class="card warn">
         <div class="label">Next Payout / Threshold</div>
@@ -162,7 +162,7 @@
       <div class="card success">
         <div class="label">Total Ingestion</div>
         <div class="value" id="kpi-gross">Not connected</div>
-        <div class="sub" id="sub-gross">Dashboard!B7 Stream Target</div>
+        <div class="sub" id="sub-gross">No verified revenue source connected</div>
       </div>
     </section>
 
@@ -173,7 +173,7 @@
         <div class="row">
           <div>
             <div class="label">Revenue &amp; Traffic Trend Stream</div>
-            <div class="sub" id="config-source-label">Google Sheets &amp; Cloud Monitoring Pipeline</div>
+            <div class="sub" id="config-source-label">Awaiting verified analytics and payment connectors</div>
           </div>
           <span class="badge" id="sync-timer">Pulse: 0s Ago</span>
         </div>
@@ -378,7 +378,7 @@
         ["Google Analytics 4", "Not connected"],
         ["Google AdSense Management API", "Not connected"],
         ["Google Sheets API", "Not connected"],
-        ["GitHub API", "Repository connected; live telemetry not verified"]
+        ["GitHub API", "Repository linked; build access not verified"]
       ].map(([name, status]) => '<tr><td>' + name + '</td><td>—</td><td>—</td><td><span class="badge">' + status + '</span></td><td>STATUS</td></tr>').join("");
     }
 
