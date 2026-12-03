@@ -38,17 +38,19 @@ async function initiateSTKPush(phoneNumber, amount) {
         }
 
         // 2. LOAD APPLICATION ASSETS & CREDENTIALS
-const envMode        = process.env.MPESA_ENVIRONMENT || 'sandbox';
+const envMode        = (process.env.MPESA_ENVIRONMENT || 'sandbox').toLowerCase();
 const consumerKey    = process.env.MPESA_CONSUMER_KEY || process.env.DARAJA_CONSUMER_KEY;
 const consumerSecret = process.env.MPESA_CONSUMER_SECRET || process.env.DARAJA_CONSUMER_SECRET;
-const passkey        = process.env.MPESA_PASSKEY || 'bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919'; // Standard Safaricom Sandbox Passkey
-const shortcode      = process.env.MPESA_SHORTCODE || '3421580'; // Standard Safaricom Sandbox Test Shortcode (PayBill)
-const callbackUrl    = process.env.MPESA_CALLBACK_URL || 'https://your-render-service-name.onrender.com/v1/mpesa/callback';
+const passkey        = process.env.MPESA_PASSKEY;
+const shortcode      = process.env.MPESA_SHORTCODE;
+const callbackUrl    = process.env.MPESA_CALLBACK_URL;
 
-const darajaBaseUrl  = envMode === 'production' 
-    ? 'https://api.safaricom.co.ke' 
-    : 'https://sandbox.safaricom.co.ke'; 
-        
+const darajaBaseUrl  = envMode === 'live' ? 'https://api.safaricom.co.ke' : 'https://sandbox.safaricom.co.ke';
+
+        if (!['live', 'sandbox'].includes(envMode) || !consumerKey || !consumerSecret || !passkey || !shortcode || !callbackUrl || !/^https:\/\//i.test(callbackUrl)) {
+            throw new Error('M-PESA configuration is incomplete or invalid. No STK request was sent.');
+        }
+
         // Set URLs explicitly based on environment mode selection
         const darajaAuthUrl = envMode === 'live'
             ? 'https://api.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials'
