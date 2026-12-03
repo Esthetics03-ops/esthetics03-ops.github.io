@@ -63,3 +63,9 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Private financial artifacts (never publish from the static site)
+ledger.json
+data/payment_status.json
+adsense_payment_status.json
+Esthetics_Revenue_Dashboard.xlsx
