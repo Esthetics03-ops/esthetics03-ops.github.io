@@ -44,8 +44,8 @@ if __name__ == "__main__":
         )
 
     project_id = os.getenv("GCP_PROJECT_ID")
-    dataset = os.getenv("GCP_BIGQUERY_DATASET", "esthetics_hub_data")
-    table = os.getenv("GCP_BIGQUERY_TABLE", "gbp_performance")
+    dataset = os.getenv("GCP_BIGQUERY_DATASET") or "esthetics_hub_data"
+    table = os.getenv("GCP_BIGQUERY_TABLE") or "gbp_performance"
     if project_id:
         table_id = f"{project_id}.{dataset}.{table}"
     else:
