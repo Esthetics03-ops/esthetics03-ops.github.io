@@ -16,6 +16,7 @@ export default async function handler(req, res) {
     }
     const { MPESA_CONSUMER_KEY, MPESA_CONSUMER_SECRET, MPESA_SHORTCODE, MPESA_PASSKEY } = process.env;
     const mode = (process.env.MPESA_ENVIRONMENT || 'sandbox').toLowerCase();
+    if (!['sandbox', 'live'].includes(mode)) return res.status(500).json({ error: 'Invalid M-PESA environment.' });
     if (!MPESA_CONSUMER_KEY || !MPESA_CONSUMER_SECRET || !MPESA_SHORTCODE || !MPESA_PASSKEY) {
       return res.status(503).json({ error: 'M-PESA verification is not configured.' });
     }
@@ -26,6 +27,7 @@ export default async function handler(req, res) {
     });
     if (!tokenResponse.ok) return res.status(502).json({ error: 'Safaricom authentication failed.' });
     const { access_token: token } = await tokenResponse.json();
+    if (!token) return res.status(502).json({ error: 'Safaricom did not return an access token.' });
     const parts = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Africa/Nairobi', year: 'numeric', month: '2-digit', day: '2-digit',
       hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
