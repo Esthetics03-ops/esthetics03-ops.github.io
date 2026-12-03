@@ -57,3 +57,23 @@ temp/
 tmp/
 *.bak
 .nyc_output/
+
+
+# Local credentials and secret material
+.env.*
+!.env.example
+client_secrets.json
+client_secrets*.json
+service-account*.json
+google-credentials*.json
+token*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Private finance outputs; never publish through static hosting
+ledger.json
+data/payment_status.json
+adsense_payment_status.json
+Esthetics_Revenue_Dashboard.xlsx

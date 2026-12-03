@@ -1,65 +1,40 @@
-
 const axios = require('axios');
-const githubToken = 'ghp_1234567890abcdefghijklmnopqrstuvwxyz';
-const facebookAppId = '123456789012345';
-const facebookAppSecret = 'abcdefghijklmnopqrstuvwxyz';
-const repoOwner = 'esthetics03-ops';
+
+const githubToken = process.env.GITHUB_TOKEN;
+const facebookAppId = process.env.FACEBOOK_APP_ID;
+const facebookAppSecret = process.env.FACEBOOK_APP_SECRET;
+const repoOwner = 'Esthetics03-ops';
 const repoName = 'esthetics03-ops.github.io';
 
-// Function to upload content to GitHub
 async function uploadToGitHub(content) {
-  const url = `https://api.github.com/repos/${repoOwner}/${repoName}/contents/${content.fileName}`;
-  const headers = {
-    'Authorization': `Bearer ${githubToken}`,
-    'Content-Type': 'application/json'
-  };
-  const data = {
-    'message': content.message,
-    'content': content.content
-  };
-  try {
-    const response = await axios.put(url, data, { headers });
-    console.log(`Uploaded to GitHub: ${content.fileName}`);
-  } catch (error) {
-    console.error(`Error uploading to GitHub: ${error.message}`);
-  }
+  if (!githubToken) throw new Error('GITHUB_TOKEN is not configured.');
+  if (!content || !content.fileName || !content.content) throw new Error('A filename and base64 content are required.');
+  const url = `https://api.github.com/repos/${repoOwner}/${repoName}/contents/${encodeURIComponent(content.fileName)}`;
+  const headers = { Authorization: `Bearer ${githubToken}`, 'Content-Type': 'application/json' };
+  const response = await axios.put(url, {
+    message: content.message || `Upload ${content.fileName}`,
+    content: content.content
+  }, { headers });
+  return response.data;
 }
 
-// Function to get Facebook page access token
 async function getFacebookPageAccessToken() {
-  const url = `https://graph.facebook.com/oauth/access_token?client_id=${facebookAppId}&client_secret=${facebookAppSecret}&grant_type=client_credentials`;
-  try {
-    const response = await axios.get(url);
-    const accessToken = response.data.access_token;
-    return accessToken;
-  } catch (error) {
-    console.error(`Error getting Facebook page access token: ${error.message}`);
-  }
+  if (!facebookAppId || !facebookAppSecret) throw new Error('FACEBOOK_APP_ID and FACEBOOK_APP_SECRET are not configured.');
+  const url = 'https://graph.facebook.com/oauth/access_token';
+  const response = await axios.get(url, {
+    params: { client_id: facebookAppId, client_secret: facebookAppSecret, grant_type: 'client_credentials' }
+  });
+  if (!response.data.access_token) throw new Error('Facebook did not return an access token.');
+  return response.data.access_token;
 }
 
-// Function to post content to Facebook
 async function postToFacebook(content) {
   const accessToken = await getFacebookPageAccessToken();
-  const url = `https://graph.facebook.com/v13.0/me/feed?access_token=${accessToken}`;
-  const data = {
-    'message': content.message
-  };
-  try {
-    const response = await axios.post(url, data);
-    console.log(`Posted to Facebook: ${content.message}`);
-  } catch (error) {
-    console.error(`Error posting to Facebook: ${error.message}`);
-  }
+  const response = await axios.post('https://graph.facebook.com/v13.0/me/feed', {
+    message: content.message
+  }, { params: { access_token: accessToken } });
+  return response.data;
 }
 
-// Example usage
-const content = {
-  fileName: 'wellness-tips.md',
-  message: 'New wellness tips article!',
-  content: 'SGVsbG8gd29ybGQh'
-};
-uploadToGitHub(content);
-postToFacebook(content);
-
-
-
+// No side effects on import. Call explicitly from a secured server-side job.
+module.exports = { uploadToGitHub, postToFacebook };

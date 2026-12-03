@@ -1,26 +1,15 @@
-import os
-import pandas as pd
-import stripe # Or use any other client libraries 
+"""Revenue sync disabled until a verified transaction source is configured.
 
-# Fetching token safely from GitHub Environment
-api_key = os.getenv("STRIPE_SECRET_KEY")
+The previous version wrote hard-coded sample Stripe amounts as real revenue.
+This guard prevents fabricated financial records from being published.
+"""
+import sys
+
 
 def main():
-    # 1. Fetch live revenue records (Mock pattern)
-    # print("Fetching data from API...")
-    
-    # 2. Transform / Calculate Metrics
-    data = {
-        "Date": pd.date_range(start="2026-07-01", periods=5, freq="D"),
-        "Revenue": [1200, 1500, 1100, 1900, 2300]
-    }
-    df = pd.DataFrame(data)
-    df["Rolling_Total"] = df["Revenue"].cumsum()
-    
-    # 3. Save as data artifact for your dashboard frontend
-    df.to_json("data/revenue_summary.json", orient="records", date_format="iso")
-    print("Revenue data updated successfully.")
+    print("Revenue sync disabled: connect and reconcile a verified Stripe data source first.")
+    return 2
+
 
 if __name__ == "__main__":
-    main()
-  
+    sys.exit(main())

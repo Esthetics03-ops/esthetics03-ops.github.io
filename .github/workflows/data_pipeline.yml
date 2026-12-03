@@ -1,32 +1,49 @@
-name: Esthetics Hub Data Pipeline
+name: Esthetics Hub BigQuery Data Load
 
 on:
-  schedule:
-    - cron: '0 1 * * *' # Daily at 1 AM
-  workflow_dispatch:      # Allows manual trigger
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type LOAD to confirm this BigQuery write"
+        required: true
+        type: string
+      write_disposition:
+        description: "Choose how BigQuery should handle existing rows"
+        required: true
+        type: choice
+        options:
+          - WRITE_APPEND
+          - WRITE_TRUNCATE
+          - WRITE_EMPTY
+
+permissions:
+  contents: read
 
 jobs:
   run-pipeline:
+    if: ${{ inputs.confirm == 'LOAD' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: "3.11"
 
       - name: Install Dependencies
         run: pip install -r requirements.txt
 
-      - name: Authenticate with GCP
-        uses: google-github-actions/auth@v1
+      - name: Authenticate with Google Cloud
+        uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
 
-      - name: Run Data Pipeline
+      - name: Load explicitly selected data
         env:
-          SHEET_ID: ${{ secrets.SHEET_ID }}
-          LOCATION_NAME: ${{ secrets.LOCATION_NAME }}
+          GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+          GCP_BIGQUERY_DATASET: ${{ secrets.GCP_BIGQUERY_DATASET }}
+          GCP_BIGQUERY_TABLE: ${{ secrets.GCP_BIGQUERY_TABLE }}
+          GCP_BIGQUERY_WRITE_DISPOSITION: ${{ inputs.write_disposition }}
         run: python src/main.py
