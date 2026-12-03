@@ -12,7 +12,7 @@
     "dev": "nodemon server.js",
     "fix-ads": "node fix-campaign.js",
     "optimize": "node optimize.js",
-    "deploy": "npm run optimize && git add . && git commit -m 'Optimize build and patch performance indicators' && git push origin main",
+    "deploy": "node -e \"console.error('Direct deployment is disabled. Use the reviewed Vercel/GitHub release process.'); process.exit(1)\"",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -20,7 +20,8 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
-    "ci": "npm run format:check && npm run lint && npm test && npm run optimize"
+    "ci": "npm run format:check && npm run lint && npm test",
+    "validate": "node scripts/validate-repo.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
