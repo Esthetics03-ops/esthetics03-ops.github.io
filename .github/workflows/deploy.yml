@@ -28,6 +28,7 @@ jobs:
           node --check stk_push.js
           node --check sync-sheets-pipeline.js
           node --check facebook-github-uploader.js
+          node --check assets/js/master-client.js
           node --check functions/metrics.js
           node --check worker.js
           node --check pagespeed-multi-email-alert.js
@@ -37,5 +38,6 @@ jobs:
           node --input-type=module --check < api/mpesa-status.js
           node --input-type=module --check < api/mpesa-callback.js
           node --input-type=module --check < api/sync-engine.js
+          node --input-type=module --check < api/stkPush.js
       - name: Validate Python syntax
         run: python -m py_compile test_api.py update_revenue.py track_payments.py
