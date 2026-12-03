@@ -3,11 +3,12 @@
     "node_id": "amiable-crane-465217-j9",
     "version": "23.0.0",
     "localization": "Africa/Nairobi",
-    "deployment_status": "ENTERPRISE_READY",
-    "error_rate": 0.00
+    "deployment_status": "configuration_only",
+    "error_rate": null
   },
   "CLOUD_CREDENTIALS": {
-    "api_key": "AIzaSyDadhQvQJsezb0Jj8LkaA6NPHvZ6b3guuY",
+    "credential_source": "environment_or_secret_manager",
+    "api_key_configured": false,
     "client_id": "351002015975-2vqrggepkgohc9urhbbfbvqqsujjn5s3.apps.googleusercontent.com",
     "auth_scopes": [
       "https://www.googleapis.com/auth/spreadsheets",
@@ -26,10 +27,7 @@
   },
   "ANALYTICS_NODES": {
     "adsense_pub_id": "pub-1959507280210179",
-    "ga4_properties": [
-      "G-QCX3G9KSPC",
-      "G-PSW1MY7HB4"
-    ],
+    "ga4_properties": ["G-QCX3G9KSPC", "G-PSW1MY7HB4"],
     "search_console_site": "https://esthetics03-ops.github.io/",
     "affiliate_id": "esthetics-hub-affiliate"
   },
