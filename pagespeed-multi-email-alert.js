@@ -3,7 +3,7 @@ const fs = require('fs');
 const nodemailer = require('nodemailer');
 
 // ---------- CONFIGURATION ----------
-const API_KEY = 'AIzaSyD-LIVE-REALKEY-12345'; // Replace with your real Google PageSpeed API Key
+const API_KEY = process.env.GOOGLE_PAGESPEED_API_KEY; // Replace with your real Google PageSpeed API Key
 
 const URLS = [
   { url: 'https://esthetics03-ops.github.io/revenue-dashboard.html', name: 'Revenue Dashboard' },
