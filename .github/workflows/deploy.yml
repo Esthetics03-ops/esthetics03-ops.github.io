@@ -40,4 +40,4 @@ jobs:
           node --input-type=module --check < api/sync-engine.js
           node --input-type=module --check < api/stkPush.js
       - name: Validate Python syntax
-        run: python -m py_compile test_api.py update_revenue.py track_payments.py
+        run: python -m py_compile test_api.py update_revenue.py track_payments.py sync_engine.py src/main.py
