@@ -28,5 +28,8 @@ jobs:
           node --check server.js
           node --check functions/metrics.js
           node --check worker.js
+          node --input-type=module --check < api/mpesa-stk.js
+          node --input-type=module --check < api/mpesa-status.js
+          node --input-type=module --check < api/mpesa-callback.js
       - name: Check patch whitespace
         run: git diff --check
