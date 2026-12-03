@@ -1,5 +1,13 @@
 // Verifies an STK request directly against Safaricom; never trusts browser claims.
 export default async function handler(req, res) {
+  const origin = req.headers.origin;
+  if (origin === 'https://esthetics03-ops.github.io') {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method Not Allowed' });
   try {
     const { checkoutRequestId } = req.body || {};
