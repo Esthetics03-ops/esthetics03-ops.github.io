@@ -3,7 +3,7 @@ const fs = require('fs');
 const nodemailer = require('nodemailer');
 
 // ---------- CONFIGURATION ----------
-const API_KEY = 'AIzaSyD-LIVE-REALKEY-12345'; // Replace with your real Google PageSpeed API Key
+const API_KEY = process.env.GOOGLE_PAGESPEED_API_KEY || '';
 
 const URLS = [
   { url: 'https://esthetics03-ops.github.io/revenue-dashboard.html', name: 'Revenue Dashboard' },
@@ -17,7 +17,7 @@ const EMAIL_CONFIG = {
   service: 'gmail',
   auth: {
     user: 'esthetics03@gmail.com',       // Your Gmail
-    pass: 'YOUR_EMAIL_APP_PASSWORD',     // Gmail App Password
+    pass: process.env.REPORT_EMAIL_APP_PASSWORD || '',
   }
 };
 
@@ -90,6 +90,10 @@ async function fetchAndSummarize(urlObj) {
 }
 
 async function sendDailyReport() {
+  if (!API_KEY || !EMAIL_CONFIG.auth.pass) {
+    console.error('PageSpeed report disabled: configure GOOGLE_PAGESPEED_API_KEY and REPORT_EMAIL_APP_PASSWORD in the runtime environment.');
+    return;
+  }
   let fullSummary = '';
   for (const urlObj of URLS) {
     const summary = await fetchAndSummarize(urlObj);
