@@ -1,73 +1,73 @@
 /**
- * The Esthetics Hub - Master Client Connector (v24.0.0)
- * Connected to Live Render Backend
+ * The Esthetics Hub - Master Client Connector
+ * Uses the same-origin, fixed-price Daraja API. Payment success is never
+ * displayed until the server verifies the CheckoutRequestID with Safaricom.
  */
 
-// Replace with your live Render service URL once provisioning completes
-const RENDER_BACKEND_URL = "https://your-service-name.onrender.com";
-
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("[Esthetics Hub] Initializing Live Master Client Bridge...");
   syncLiveTelemetry();
   bindPaymentEngine();
 });
 
 async function syncLiveTelemetry() {
   try {
-    const response = await fetch(`${RENDER_BACKEND_URL}/api/sync-engine?action=system_status`);
+    const response = await fetch("/api/sync-engine?action=system_status", { cache: "no-store" });
     const data = await response.json();
-    console.log("[Master Hub Telemetry Connected]:", data);
-  } catch (err) {
-    console.warn("[Telemetry Notice] Operating in offline fallback mode:", err);
+    console.info("[Esthetics Hub] Integration status:", data.systemState || "unknown");
+  } catch (error) {
+    console.warn("[Esthetics Hub] Telemetry unavailable:", error.message);
   }
 }
 
 function bindPaymentEngine() {
-  const buttons = document.querySelectorAll("button");
-  
-  buttons.forEach(btn => {
-    if (btn.textContent.includes("Send Payment Prompt")) {
-      btn.addEventListener("click", async (e) => {
-        e.preventDefault();
+  document.querySelectorAll("button").forEach(button => {
+    if (!button.textContent.includes("Send Payment Prompt")) return;
+    button.addEventListener("click", async event => {
+      event.preventDefault();
+      const phoneInput = document.querySelector("input[type='tel'], input[type='text']");
+      const phone = phoneInput ? phoneInput.value.trim() : "";
+      if (!phone) {
+        alert("Enter a valid Kenyan M-PESA phone number.");
+        return;
+      }
 
-        const phoneInput = document.querySelector("input[type='text'], input[type='tel']");
-        const phone = phoneInput ? phoneInput.value.trim() : "";
-
-        if (!phone || phone.length < 9) {
-          alert("⚠️ Please enter a valid M-Pesa phone number (e.g., 2547XXXXXXXX)");
-          return;
+      const originalText = button.textContent;
+      button.disabled = true;
+      button.textContent = "Requesting M-PESA prompt…";
+      try {
+        const response = await fetch("/api/mpesa-stk", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ phone })
+        });
+        const data = await response.json();
+        if (!response.ok || data.accepted !== true || !data.checkoutRequestId) {
+          throw new Error(data.error || "M-PESA payment is not configured.");
         }
 
-        const originalText = btn.textContent;
-        btn.textContent = "Connecting to MindSync Pay...";
-        btn.disabled = true;
-
-        try {
-          const res = await fetch(`${RENDER_BACKEND_URL}/api/sync-engine`, {
+        button.textContent = "Awaiting Safaricom confirmation…";
+        for (let attempt = 0; attempt < 20; attempt++) {
+          await new Promise(resolve => setTimeout(resolve, 3000));
+          const checkResponse = await fetch("/api/mpesa-status", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ 
-              action: "trigger_stk", 
-              phone: phone, 
-              amount: "1000" 
-            })
+            body: JSON.stringify({ checkoutRequestId: data.checkoutRequestId })
           });
-
-          const result = await res.json();
-          
-          if (result.success) {
-            alert(`✨ Success! ${result.message}\nTransaction Reference: ${result.transactionId}`);
-          } else {
-            alert(`❌ Transaction Failed: ${result.error || "Unknown server error"}`);
+          const check = await checkResponse.json();
+          if (!checkResponse.ok) throw new Error(check.error || "Payment verification failed.");
+          if (check.status === "paid" && check.verified === true) {
+            alert("Safaricom has verified the payment. Digital access fulfillment is not connected yet.");
+            return;
           }
-        } catch (err) {
-          console.error("Payment Gateway Error:", err);
-          alert("🌐 Network error communicating with the MindSync Pay gateway.");
-        } finally {
-          btn.textContent = originalText;
-          btn.disabled = false;
+          if (check.status === "failed") throw new Error(check.message || "Payment was not completed.");
         }
-      });
-    }
-  });
+        alert("Payment is still pending. Check your M-PESA messages before trying again.");
+      } catch (error) {
+        alert(error.message || "Payment could not be initiated.");
+      } finally {
+        button.textContent = originalText;
+        button.disabled = false;
       }
+    });
+  });
+}
