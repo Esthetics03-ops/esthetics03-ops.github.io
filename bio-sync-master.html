@@ -612,14 +612,7 @@ window.addEventListener('DOMContentLoaded', initializeDynamicEnvironment);
     }
 
     function simulateLiveStream() {
-        // Fallback live transaction data generator for M-PESA/NCBA stream
-        const simulatedTransactions = [
-            "M-PESA Incoming: KES 1,500 from 254712*** - Confirmed",
-            "NCBA Gateway: Settlement batch #482 reconciled",
-            "AdSense Pipeline: Real-time impression yield updated"
-        ];
-        const randomTx = simulatedTransactions[Math.floor(Math.random() * simulatedTransactions.length)];
-        logToTerminal(randomTx);
+        logToTerminal("No verified transaction source is connected. No sample payment or settlement entries are shown.");
     }
 
     function executeSync() {
