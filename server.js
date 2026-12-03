@@ -3,6 +3,7 @@ const cors = require('cors');
 const fs = require('fs');
 const fsPromises = require('fs').promises;
 const path = require('path');
+const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -15,7 +16,21 @@ app.use(cors({
     allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
-app.use(express.json());
+app.use(express.json({ limit: '32kb' }));
+
+// Ledger access is disabled until an explicit server-side token is configured.
+const API_INGEST_TOKEN = process.env.API_INGEST_TOKEN || '';
+function requireApiToken(req, res, next) {
+    if (!API_INGEST_TOKEN) return res.status(503).json({ success: false, message: 'Ledger API is disabled until API_INGEST_TOKEN is configured.' });
+    const authorization = String(req.headers.authorization || '');
+    const supplied = authorization.startsWith('Bearer ') ? authorization.slice(7) : '';
+    const expectedBuffer = Buffer.from(API_INGEST_TOKEN);
+    const suppliedBuffer = Buffer.from(supplied);
+    if (suppliedBuffer.length !== expectedBuffer.length || !crypto.timingSafeEqual(suppliedBuffer, expectedBuffer)) {
+        return res.status(401).json({ success: false, message: 'Unauthorized.' });
+    }
+    return next();
+}
 
 // Initialize file synchronously ONCE during startup boot sequence
 if (!fs.existsSync(LEDGER_FILE)) {
@@ -27,7 +42,7 @@ if (!fs.existsSync(LEDGER_FILE)) {
 /**
  * POST Endpoint: Ingests traffic metrics, monetization payloads, or M-Pesa/MindSync triggers
  */
-app.post('/api/v1/push-data', async (req, res) => {
+app.post('/api/v1/push-data', requireApiToken, async (req, res) => {
     try {
         const { timestamp, type, amount, status, metadata } = req.body;
 
@@ -76,36 +91,12 @@ app.post('/api/sync-engine', async (req, res) => {
         const { action, phone, amount } = req.body;
 
         if (action === 'trigger_stk') {
-            if (!phone) {
-                return res.status(400).json({ success: false, error: 'M-Pesa phone number required.' });
-            }
-
-            const transactionRef = `EH-STK-${Math.floor(100000 + Math.random() * 900000)}`;
-            const parsedAmount = amount ? parseFloat(amount) : 1000;
-
-            // Automatically log transaction to the system ledger file
-            try {
-                const rawData = await fsPromises.readFile(LEDGER_FILE, 'utf8');
-                const fileData = JSON.parse(rawData);
-                fileData.transactions.push({
-                    id: transactionRef,
-                    timestamp: new Date().toISOString(),
-                    type: 'M-Pesa_STK_Push',
-                    amount: parsedAmount,
-                    status: 'Dispatched',
-                    metadata: { phone }
-                });
-                await fsPromises.writeFile(LEDGER_FILE, JSON.stringify(fileData, null, 2));
-            } catch (ledgerErr) {
-                console.warn("⚠️ Ledger auto-log warning during STK dispatch:", ledgerErr);
-            }
-
-            return res.status(200).json({
-                success: true,
-                gateway: 'MindSync AI Pay / M-PESA',
-                status: 'STK_PUSH_DISPATCHED',
-                transactionId: transactionRef,
-                message: `STK push successfully sent to ${phone}. Enter your M-Pesa PIN to complete payment.`
+            // The legacy route does not contact Safaricom. Fail closed rather than
+            // recording or reporting an STK push that was never submitted.
+            return res.status(503).json({
+                success: false,
+                status: 'NOT_CONFIGURED',
+                error: 'Legacy STK route disabled. Use /api/mpesa-stk after Daraja credentials and callback verification.'
             });
         }
 
@@ -139,7 +130,7 @@ app.get('/api/sync-engine', async (req, res) => {
 /**
  * GET Endpoint: Reads and returns the aggregated system ledger data
  */
-app.get('/api/v1/ledger', async (req, res) => {
+app.get('/api/v1/ledger', requireApiToken, async (req, res) => {
     try {
         const rawData = await fsPromises.readFile(LEDGER_FILE, 'utf8');
         const fileData = JSON.parse(rawData);
