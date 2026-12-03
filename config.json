@@ -6,10 +6,14 @@
     "configuration_status": "metadata_only"
   },
   "DATA_ARCHITECT": {
-    "spreadsheet_id": "16BKFp_fLvbslNnoyKIzsmidxAfu2zUQ_",
+    "spreadsheet_id": null,
     "adsense_publisher": "pub-1959507280210179",
-    "ga4_properties": ["G-QCX3G9KSPC", "G-PSW1MY7HB4", "G-8T7GHCP436"]
+    "ga4_properties": [
+      "G-QCX3G9KSPC",
+      "G-PSW1MY7HB4",
+      "G-8T7GHCP436"
+    ]
   },
   "metrics": null,
-  "metrics_note": "No live metrics are published until authenticated sources are connected."
+  "metrics_note": "No live metrics are published until authenticated sources and the spreadsheet identifier are verified."
 }
