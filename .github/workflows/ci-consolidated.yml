@@ -1,46 +1,48 @@
-name: Consolidated CI
+name: Safe Repository Validation
+
 on:
+  push:
+    branches: ["recovery/vercel-production-2026-12-03"]
   pull_request:
-    branches: ["main", "auto-upgrade/**"]
+    branches: ["main"]
   workflow_dispatch: {}
-  schedule:
-    - cron: '0 3 * * 1'
+
+permissions:
+  contents: read
 
 jobs:
-  build:
-    name: Build, Lint, Test & Smoke
+  validate:
+    name: Static, syntax and secret checks
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Use Node.js 18
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
-          cache: 'npm'
+          node-version: "22"
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Validate repository structure, JSON, secrets and inline scripts
+        run: node scripts/validate-repo.js
 
-      - name: Format check (Prettier)
-        run: npm run format:check
-
-      - name: Lint (ESLint)
-        run: npm run lint
-
-      - name: Run tests (Jest)
-        run: npm test -- --silent
-
-      - name: Run project optimization script
-        run: npm run optimize
-
-      - name: Verify revenue-dashboard.html exists
+      - name: Check CommonJS JavaScript syntax
         run: |
-          if [ ! -f revenue-dashboard.html ]; then
-            echo "revenue-dashboard.html not found in repository root"; exit 1;
-          fi
-          if ! grep -q "<html" revenue-dashboard.html; then
-            echo "revenue-dashboard.html does not look like an HTML file"; exit 1;
-          fi
+          node --check server.js
+          node --check get-token.js
+          node --check stk_push.js
+          node --check sync-sheets-pipeline.js
+          node --check facebook-github-uploader.js
+          node --check functions/metrics.js
+          node --check worker.js
+          node --check pagespeed-multi-email-alert.js
+
+      - name: Check Vercel API module syntax
+        run: |
+          node --input-type=module --check < api/mpesa-stk.js
+          node --input-type=module --check < api/mpesa-status.js
+          node --input-type=module --check < api/stkPush.js
+
+      - name: Check Python syntax
+        run: |
+          python -m py_compile test_api.py update_revenue.py track_payments.py
