@@ -118,7 +118,7 @@
 
     <div class="input-group">
         <label>Amount (KES)</label>
-        <input type="number" id="amount" placeholder="Enter Amount" value="1000">
+        <input type="number" id="amount" value="499" readonly aria-readonly="true">
     </div>
 
     <button class="pay-btn" onclick="initiateSTK()">
@@ -134,11 +134,90 @@
 
 <script>
     function log(msg) {
-        const t = document.getElementById('mpesa-terminal');
-        t.innerHTML += `<div>> ${msg}</div>`;
-        t.scrollTop = t.scrollHeight;
+        const terminal = document.getElementById('mpesa-terminal');
+        const line = document.createElement('div');
+        line.textContent = '> ' + String(msg);
+        terminal.appendChild(line);
+        terminal.scrollTop = terminal.scrollHeight;
     }
 
+    const API_BASE = window.ESTHETICS_API_BASE || 'https://esthetics03-ops-github-io.vercel.app';
+
+    async function initiateSTK() {
+        const phone = document.getElementById('phone').value.trim().replace(/\s+/g, '');
+        const amount = Number(document.getElementById('amount').value);
+        if (!/^254[17]\d{8}$/.test(phone)) {
+            Swal.fire({ icon: 'error', title: 'Invalid Number', text: 'Enter a Kenyan mobile number in 2547XXXXXXXX or 2541XXXXXXXX format.', background: '#020617', color: '#fff' });
+            return;
+        }
+        if (amount !== 499) {
+            Swal.fire({ icon: 'error', title: 'Invalid amount', text: 'The listed protocol price is KES 499.', background: '#020617', color: '#fff' });
+            return;
+        }
+
+        log('Requesting a Safaricom STK prompt for ' + phone + '.');
+        Swal.fire({
+            title: 'Requesting M-PESA prompt',
+            text: 'Please wait. Do not enter your PIN unless the prompt appears on your phone.',
+            allowOutsideClick: false,
+            background: '#020617',
+            color: '#fff',
+            didOpen: () => Swal.showLoading()
+        });
+
+        try {
+            const initResponse = await fetch(API_BASE + '/api/mpesa-stk', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ phone })
+            });
+            const initData = await initResponse.json().catch(() => ({}));
+            if (!initResponse.ok || !initData.accepted || !initData.checkoutRequestId) {
+                throw new Error(initData.error || 'The payment gateway did not accept the STK request.');
+            }
+
+            log('Safaricom accepted the STK request. Waiting for customer action.');
+            let finalStatus = 'pending';
+            for (let attempt = 0; attempt < 12; attempt++) {
+                await new Promise(resolve => setTimeout(resolve, 5000));
+                const statusResponse = await fetch(API_BASE + '/api/mpesa-status', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ checkoutRequestId: initData.checkoutRequestId })
+                });
+                const statusData = await statusResponse.json().catch(() => ({}));
+                if (!statusResponse.ok) throw new Error(statusData.error || 'Unable to verify payment with Safaricom.');
+                finalStatus = statusData.status || 'pending';
+                if (finalStatus === 'paid' && statusData.verified === true) {
+                    Swal.close();
+                    log('Payment confirmed by Safaricom.');
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Payment verified',
+                        text: 'Safaricom has confirmed your KES 499 payment.',
+                        background: '#020617',
+                        color: '#fff',
+                        confirmButtonColor: '#4FB32A'
+                    });
+                    return;
+                }
+                if (finalStatus === 'failed') break;
+            }
+
+            Swal.close();
+            if (finalStatus === 'failed') {
+                log('Safaricom reports that the payment was not completed.');
+                Swal.fire({ icon: 'error', title: 'Payment not completed', text: 'Safaricom did not confirm this payment. You have not been charged through this page.', background: '#020617', color: '#fff' });
+            } else {
+                log('Payment status remains pending. No access or receipt has been issued.');
+                Swal.fire({ icon: 'info', title: 'Payment pending', text: 'We have not yet received Safaricom confirmation. Please check your M-PESA messages before trying again.', background: '#020617', color: '#fff' });
+            }
+        } catch (error) {
+            Swal.close();
+            log('Payment request failed: ' + error.message);
+            Swal.fire({ icon: 'error', title: 'Payment unavailable', text: error.message, background: '#020617', color: '#fff' });
+        }
+    }
     async function initiateSTK() {
         // Replace localhost with your new Google Cloud URL
 const response = await fetch('https://YOUR_REGION-YOUR_PROJECT.cloudfunctions.net/mpesa-stk-push', {
