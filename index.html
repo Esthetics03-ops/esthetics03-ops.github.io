@@ -662,7 +662,14 @@
 
     function closeExit() { document.getElementById('exitPopup').style.display = 'none'; }
 
-    // M-PESA: unlock only after a successful server-side Daraja query.
+    // GitHub Pages cannot host /api routes. Route those requests to the Vercel API;
+    // on Vercel itself, keep same-origin requests.
+    const MPESA_API_BASE = window.location.hostname === 'esthetics03-ops.github.io'
+      ? 'https://esthetics03-ops-github-io.vercel.app'
+      : '';
+
+    // M-PESA: report payment only after a successful server-side Daraja query.
+    // Digital access fulfillment is not yet connected, so never claim access was unlocked.
     async function handleMpesa(e) {
       e.preventDefault();
       const phone = document.getElementById('mpesaPhone').value.trim();
@@ -672,7 +679,7 @@
       status.textContent = 'Requesting M-PESA prompt…';
       button.disabled = true;
       try {
-        const init = await fetch('/api/mpesa-stk', {
+        const init = await fetch(`${MPESA_API_BASE}/api/mpesa-stk`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ phone })
         });
@@ -684,19 +691,17 @@
         const checkoutRequestId = data.checkoutRequestId;
         for (let attempt = 0; attempt < 20; attempt++) {
           await new Promise(resolve => setTimeout(resolve, 3000));
-          const check = await fetch('/api/mpesa-status', {
+          const check = await fetch(`${MPESA_API_BASE}/api/mpesa-status`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ checkoutRequestId })
           });
           const result = await check.json();
           if (!check.ok) throw new Error(result.error || 'Could not verify payment.');
           if (result.status === 'paid' && result.verified === true) {
-            status.textContent = 'Payment confirmed by Safaricom. Your payment has been received; digital access fulfillment is not yet connected to an account system.';
-            document.getElementById('payment-success').style.display = 'block';
+            status.textContent = 'Payment confirmed by Safaricom. Digital access fulfillment is not connected yet. Please contact esthetics03@gmail.com with your M-PESA confirmation message to receive assistance. Do not make another payment.';
             if (typeof gtag === 'function') {
               gtag('event', 'purchase', { value: 499, currency: 'KES', transaction_id: checkoutRequestId });
             }
-            setTimeout(() => bootstrap.Modal.getInstance(document.getElementById('paymentModal'))?.hide(), 1800);
             return false;
           }
           if (result.status === 'failed') throw new Error(result.message || 'Payment was not completed.');
