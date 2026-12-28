@@ -43,11 +43,24 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+      - name: Validate SEO files
+        run: |
+          grep -Fx 'google.com, pub-1959507280210179, DIRECT, f08c47fec0942fa0' ads.txt
+          grep -Fx 'Allow: /' robots.txt
+          grep -Fx 'Sitemap: https://esthetics03-ops.github.io/sitemap.xml' robots.txt
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+      - name: Verify SEO files in Pages artifact
+        run: |
+          test -s _site/ads.txt
+          test -s _site/robots.txt
+          test -s _site/sitemap.xml
+          grep -Fx 'google.com, pub-1959507280210179, DIRECT, f08c47fec0942fa0' _site/ads.txt
+          grep -Fx 'Sitemap: https://esthetics03-ops.github.io/sitemap.xml' _site/robots.txt
+          grep -F '<loc>https://esthetics03-ops.github.io/</loc>' _site/sitemap.xml
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v3

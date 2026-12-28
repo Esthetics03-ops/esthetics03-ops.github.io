@@ -1,3 +1,11 @@
+title: The Esthetics Hub
+url: https://esthetics03-ops.github.io
+baseurl: ""
+
 plugins:
   - jekyll-feed
-  - jekyll-sitemap # Add this line
+  - jekyll-sitemap
+
+include:
+  - ads.txt
+  - robots.txt
