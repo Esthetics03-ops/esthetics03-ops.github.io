@@ -66,13 +66,16 @@
 <div class="kpi-line"><span class="muted">Total pageviews</span><strong>53,462</strong></div>
 <div class="kpi-line"><span class="muted">Recorded clicks</span><strong>1,286</strong></div>
 <div class="kpi-line"><span class="muted">Blended RPM</span><strong>$16.55</strong></div>
+<div class="kpi-line"><span class="muted">All-time dashboard revenue</span><strong>$1,926.70</strong></div>
+<div class="kpi-line"><span class="muted">All-time affiliate earnings</span><strong>$1,511.50</strong></div>
+<p class="smallprint">All-time net profit is not calculable until cumulative advertising and operating costs are verified. The dashboard previously deducted only one month of ad spend from all-time revenue.</p>
 <p class="smallprint">The historical monthly figures are aggregate totals. Month-by-month chart data was not included in the supplied analysis, so no monthly series is fabricated here.</p>
 </div>
 <div class="panel">
 <h2>Payout reconciliation</h2>
-<div class="kpi-line"><span class="muted">Pending balance</span><strong>$62.40</strong></div>
-<div class="kpi-line"><span class="muted">Estimated balance</span><strong>$238.15</strong></div>
-<div class="kpi-line"><span class="muted">Threshold</span><strong>$100.00</strong></div>
+<div class="kpi-line"><span class="muted">Pending balance</span><strong id="pendingDisplay">$62.40</strong></div>
+<div class="kpi-line"><span class="muted">Estimated balance</span><strong id="estimatedDisplay">$238.15</strong></div>
+<div class="kpi-line"><span class="muted">Threshold</span><strong id="thresholdDisplay">$100.00</strong></div>
 <p class="smallprint">Pending and estimated balances are separate statuses and must not be added together or treated as payable until confirmed in the relevant provider account. The projected date is a run-rate estimate, not a provider payout promise.</p>
 </div>
 </section>
@@ -110,6 +113,7 @@ function setValues(v){Object.keys(ids).forEach(k=>$(ids[k]).value=v[k])}
 function update(){
  const v=values(),spend=v.dailySpend*v.days,gap=v.monthlyRevenue-spend,coverage=spend?100*v.monthlyRevenue/spend:0,roi=spend?100*gap/spend:0,remaining=Math.max(0,v.threshold-v.pending),days=remaining===0?0:(v.dailyRevenue>0?Math.ceil(remaining/v.dailyRevenue):null);
  $('annualRevenue').textContent=money(884.53);$('monthlyRevenue').textContent=money(v.monthlyRevenue);$('monthlyRevenueKes').textContent=kes(v.monthlyRevenue*v.fx)+' approx.';
+ $('pendingDisplay').textContent=money(v.pending);$('estimatedDisplay').textContent=money(v.estimated);$('thresholdDisplay').textContent=money(v.threshold);
  $('monthlySpend').textContent=money(spend);$('monthlySpendKes').textContent=kes(spend*v.fx)+' approx.';
  $('operatingGap').textContent=(gap<0?'−':'')+money(Math.abs(gap));$('operatingGapKes').textContent=kes(gap*v.fx)+' approx.';
  $('calcSpend').textContent=money(spend);$('coverage').textContent=coverage.toFixed(1)+'%';
