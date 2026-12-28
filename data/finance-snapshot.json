@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "source": {
+    "type": "reconstructed_from_owner_supplied_pdf",
+    "filename": "Esthetics_Finance_Cleaned (1).pdf",
+    "report_timestamp": "2026-10-05T10:33:00+03:00",
+    "historical_period": "2024-12 through 2025-11",
+    "live_data": false,
+    "notes": [
+      "Values are transcribed from the supplied PDF and are historical reference data, not live provider balances.",
+      "Dashboard all-time aggregates and monthly-history totals are different reporting scopes and are preserved separately.",
+      "The PDF's monthly history totals $884.53 (AdSense $611.51; affiliate $273.02). Its dashboard all-time aggregates total $1,926.70 (AdSense $415.20; affiliate $1,511.50).",
+      "The PDF contains inconsistent revenue-share percentages in different sections; calculate shares from the selected scope rather than treating the printed percentages as authoritative."
+    ]
+  },
+  "settings": {
+    "usd_to_kes": 129.76,
+    "payout_threshold_usd": 100,
+    "current_balance_usd": 62.4,
+    "estimated_balance_usd": 238.15,
+    "days_in_average_window": 7,
+    "daily_ad_spend_usd": 17.5,
+    "report_generated_at": "2026-10-05T10:33:00+03:00"
+  },
+  "dashboard_all_time": {
+    "combined_usd": 1926.7,
+    "adsense_usd": 415.2,
+    "affiliate_usd": 1511.5,
+    "current_balance_usd": 62.4,
+    "estimated_balance_usd": 238.15,
+    "payout_threshold_usd": 100
+  },
+  "monthly_history": [
+    {
+      "month": "2024-12",
+      "pageviews": 2189,
+      "clicks": 196,
+      "adsense_usd": 42.47,
+      "affiliate_usd": 39.14
+    },
+    {
+      "month": "2025-01",
+      "pageviews": 4734,
+      "clicks": 47,
+      "adsense_usd": 77.04,
+      "affiliate_usd": 17.43
+    },
+    {
+      "month": "2025-02",
+      "pageviews": 5005,
+      "clicks": 161,
+      "adsense_usd": 63.92,
+      "affiliate_usd": 16.36
+    },
+    {
+      "month": "2025-03",
+      "pageviews": 6658,
+      "clicks": 118,
+      "adsense_usd": 55.92,
+      "affiliate_usd": 16.42
+    },
+    {
+      "month": "2025-04",
+      "pageviews": 3899,
+      "clicks": 89,
+      "adsense_usd": 29.36,
+      "affiliate_usd": 20.65
+    },
+    {
+      "month": "2025-05",
+      "pageviews": 3267,
+      "clicks": 43,
+      "adsense_usd": 29.36,
+      "affiliate_usd": 28.37
+    },
+    {
+      "month": "2025-06",
+      "pageviews": 3528,
+      "clicks": 38,
+      "adsense_usd": 23.49,
+      "affiliate_usd": 25.12
+    },
+    {
+      "month": "2025-07",
+      "pageviews": 5202,
+      "clicks": 119,
+      "adsense_usd": 71.97,
+      "affiliate_usd": 20.19
+    },
+    {
+      "month": "2025-08",
+      "pageviews": 5556,
+      "clicks": 82,
+      "adsense_usd": 56.07,
+      "affiliate_usd": 31.41
+    },
+    {
+      "month": "2025-09",
+      "pageviews": 5890,
+      "clicks": 159,
+      "adsense_usd": 62.48,
+      "affiliate_usd": 14.88
+    },
+    {
+      "month": "2025-10",
+      "pageviews": 2646,
+      "clicks": 113,
+      "adsense_usd": 21.24,
+      "affiliate_usd": 20.23
+    },
+    {
+      "month": "2025-11",
+      "pageviews": 4888,
+      "clicks": 121,
+      "adsense_usd": 78.19,
+      "affiliate_usd": 22.82
+    }
+  ],
+  "monthly_totals": {
+    "pageviews": 53462,
+    "clicks": 1286,
+    "adsense_usd": 611.51,
+    "affiliate_usd": 273.02,
+    "combined_usd": 884.53,
+    "average_monthly_usd": 73.71,
+    "best_month_usd": 101.01,
+    "worst_month_usd": 41.47
+  },
+  "affiliate_partners": [
+    {
+      "partner": "Amazon Associates",
+      "clicks": 34,
+      "conversions": 3,
+      "commission_rate": 0.04,
+      "earnings_usd": 12.6
+    },
+    {
+      "partner": "ClickBank",
+      "clicks": 11,
+      "conversions": 1,
+      "commission_rate": 0.45,
+      "earnings_usd": 89.55
+    },
+    {
+      "partner": "ShareASale",
+      "clicks": 5,
+      "conversions": 1,
+      "commission_rate": 0.1,
+      "earnings_usd": 18.75
+    }
+  ]
+}
