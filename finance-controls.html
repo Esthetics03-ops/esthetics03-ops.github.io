@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251b">
+<title>Finance Controls | The Esthetics Hub Nairobi</title>
+<meta name="description" content="Financial controls, revenue reconciliation and affiliate performance monitoring for The Esthetics Hub Nairobi.">
+<link rel="canonical" href="https://esthetics03-ops.github.io/finance-controls.html">
+<style>
+:root{color-scheme:dark;--bg:#08140f;--panel:#11251b;--panel2:#162e22;--line:#2a4937;--text:#f1f6f2;--muted:#a9b9ae;--green:#8ec5a1;--good:#5bd18c;--warn:#f5b84b;--bad:#ff8c82;--blue:#7fc9ef}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#07130e,#10251b);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--green)}.wrap{max-width:1180px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0 20px;margin-bottom:22px}.brand{font-weight:800;font-size:1.2rem}.brand small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase}.nav{display:flex;gap:10px;flex-wrap:wrap}.nav a,.btn{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--text);background:var(--panel2);font-weight:650;font-size:.82rem;cursor:pointer}.intro{margin:18px 0 22px}.intro h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.1;margin:0 0 10px}.muted{color:var(--muted)}.notice{border:1px solid #80612c;background:#3a2c16;border-radius:12px;padding:13px 15px;margin:18px 0;color:#ffe2aa}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0}.card,.panel{background:rgba(17,37,27,.94);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.metric-label{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:750}.metric{font-size:clamp(1.35rem,3vw,2rem);font-weight:850;margin:7px 0 2px;letter-spacing:-.03em}.positive{color:var(--good)}.negative{color:var(--bad)}.accent{color:var(--green)}.sub{color:var(--muted);font-size:.78rem}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:15px;margin:15px 0}.panel h2{font-size:1.1rem;margin:0 0 12px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:5px}.field input{width:100%;background:#07140f;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-variant-numeric:tabular-nums}.field input:focus{outline:2px solid var(--green);outline-offset:1px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn.primary{background:var(--green);color:#07140f;border-color:var(--green)}.barrow{display:grid;grid-template-columns:92px 1fr 70px;gap:10px;align-items:center;margin:13px 0;font-size:.83rem}.track{height:12px;border-radius:20px;background:#07140f;overflow:hidden}.fill{height:100%;border-radius:20px;background:var(--green)}.fill.blue{background:var(--blue)}.fill.gold{background:var(--warn)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.84rem}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}.status{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 9px;font-size:.72rem;color:var(--warn)}.smallprint{font-size:.78rem;color:var(--muted);margin-top:10px}.footer{padding:25px 0;color:var(--muted);font-size:.78rem;text-align:center}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.kpi-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.kpi-line:last-child{border:0}@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout,.two{grid-template-columns:1fr}}@media(max-width:520px){.wrap{padding:15px}.grid{gap:9px}.card,.panel{padding:13px}.fields{grid-template-columns:1fr}.barrow{grid-template-columns:78px 1fr 62px;font-size:.76rem}.metric{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+<div class="brand">The Esthetics Hub Nairobi<small>Financial control centre · Live Better, Live Longer</small></div>
+<nav class="nav" aria-label="Dashboard navigation"><a href="revenue-dashboard.html">Main dashboard</a><a href="index.html">Website home</a></nav>
+</header>
+<section class="intro">
+<h1>Revenue &amp; cost controls</h1>
+<p class="muted">A transparent operating view of revenue, advertising exposure, payout progress and affiliate efficiency.</p>
+<div class="notice"><strong>Data classification:</strong> The starting figures below are the historical snapshot supplied for Dec 2024–Nov 2025 and recent affiliate activity. They are not live account balances. Changes made here are saved only in this browser; no Google, AdSense, GA4, affiliate or payment account is modified.</div>
+</section>
+<section class="grid" aria-label="Key financial indicators">
+<div class="card"><div class="metric-label">12-month revenue</div><div class="metric" id="annualRevenue">$884.53</div><div class="sub">Dec 2024 – Nov 2025</div></div>
+<div class="card"><div class="metric-label">Monthly revenue average</div><div class="metric" id="monthlyRevenue">$73.71</div><div class="sub" id="monthlyRevenueKes">KSh 9,578.00 approx.</div></div>
+<div class="card"><div class="metric-label">Monthly ad spend</div><div class="metric negative" id="monthlySpend">$525.00</div><div class="sub" id="monthlySpendKes">KSh 68,229.00 approx.</div></div>
+<div class="card"><div class="metric-label">Monthly operating gap</div><div class="metric negative" id="operatingGap">-$451.29</div><div class="sub" id="operatingGapKes">KSh -58,651.00 approx.</div></div>
+</section>
+<section class="layout">
+<div class="panel">
+<h2>Editable operating assumptions</h2>
+<div class="fields">
+<div class="field"><label for="monthlyRevenueInput">Average monthly revenue (USD)</label><input id="monthlyRevenueInput" type="number" min="0" step=".01" value="73.71"></div>
+<div class="field"><label for="dailySpendInput">Daily advertising spend (USD)</label><input id="dailySpendInput" type="number" min="0" step=".01" value="17.50"></div>
+<div class="field"><label for="daysInput">Days per month</label><input id="daysInput" type="number" min="1" max="31" step="1" value="30"></div>
+<div class="field"><label for="fxInput">USD to KES reference rate</label><input id="fxInput" type="number" min=".01" step=".01" value="129.96"></div>
+<div class="field"><label for="pendingInput">Pending payout balance (USD)</label><input id="pendingInput" type="number" min="0" step=".01" value="62.40"></div>
+<div class="field"><label for="thresholdInput">Payout threshold (USD)</label><input id="thresholdInput" type="number" min=".01" step=".01" value="100"></div>
+<div class="field"><label for="estimatedInput">Estimated balance (USD)</label><input id="estimatedInput" type="number" min="0" step=".01" value="238.15"></div>
+<div class="field"><label for="dailyRevenueInput">Daily revenue run rate (USD)</label><input id="dailyRevenueInput" type="number" min="0" step=".01" value="2.46"></div>
+</div>
+<div class="actions"><button class="btn primary" id="saveBtn" type="button">Save assumptions</button><button class="btn" id="resetBtn" type="button">Reset supplied baseline</button><button class="btn" id="exportBtn" type="button">Export summary CSV</button></div>
+<p class="smallprint" id="saveStatus" role="status">Baseline loaded. Assumptions are not sent to any server.</p>
+</div>
+<div class="panel">
+<h2>Operating result calculator</h2>
+<div class="kpi-line"><span class="muted">Monthly ad spend</span><strong id="calcSpend">$525.00</strong></div>
+<div class="kpi-line"><span class="muted">Revenue coverage of ad spend</span><strong id="coverage">14.0%</strong></div>
+<div class="kpi-line"><span class="muted">Operating result before other costs</span><strong class="negative" id="calcGap">-$451.29</strong></div>
+<div class="kpi-line"><span class="muted">Ad-spend ROI*</span><strong class="negative" id="roi">-86.0%</strong></div>
+<div class="kpi-line"><span class="muted">Daily revenue needed to cover ads</span><strong id="breakEven">$17.50</strong></div>
+<div class="kpi-line"><span class="muted">Payout amount still needed</span><strong id="payoutRemaining">$37.60</strong></div>
+<div class="kpi-line"><span class="muted">Estimated days to threshold</span><strong id="payoutDays">16 days</strong></div>
+<div class="kpi-line"><span class="muted">Projected threshold date</span><strong id="payoutDate">13 Jan 2027</strong></div>
+<p class="smallprint">*ROI = (monthly revenue − monthly ad spend) ÷ monthly ad spend. This is an advertising-cost comparison, not a full business profit calculation. Other operating costs, taxes, refunds and timing differences are excluded.</p>
+</div>
+</section>
+<section class="two">
+<div class="panel">
+<h2>12-month revenue mix</h2>
+<div class="barrow"><span>AdSense</span><div class="track"><div class="fill" style="width:69.1%"></div></div><strong>$611.51</strong></div>
+<div class="barrow"><span>Affiliate</span><div class="track"><div class="fill blue" style="width:30.9%"></div></div><strong>$273.02</strong></div>
+<div class="kpi-line"><span class="muted">Total pageviews</span><strong>53,462</strong></div>
+<div class="kpi-line"><span class="muted">Recorded clicks</span><strong>1,286</strong></div>
+<div class="kpi-line"><span class="muted">Blended RPM</span><strong>$16.55</strong></div>
+<div class="kpi-line"><span class="muted">All-time dashboard revenue</span><strong>$1,926.70</strong></div>
+<div class="kpi-line"><span class="muted">All-time affiliate earnings</span><strong>$1,511.50</strong></div>
+<p class="smallprint">All-time net profit is not calculable until cumulative advertising and operating costs are verified. The dashboard previously deducted only one month of ad spend from all-time revenue.</p>
+<p class="smallprint">The historical monthly figures are aggregate totals. Month-by-month chart data was not included in the supplied analysis, so no monthly series is fabricated here.</p>
+</div>
+<div class="panel">
+<h2>Payout reconciliation</h2>
+<div class="kpi-line"><span class="muted">Pending balance</span><strong id="pendingDisplay">$62.40</strong></div>
+<div class="kpi-line"><span class="muted">Estimated balance</span><strong id="estimatedDisplay">$238.15</strong></div>
+<div class="kpi-line"><span class="muted">Threshold</span><strong id="thresholdDisplay">$100.00</strong></div>
+<p class="smallprint">Pending and estimated balances are separate statuses and must not be added together or treated as payable until confirmed in the relevant provider account. The projected date is a run-rate estimate, not a provider payout promise.</p>
+</div>
+</section>
+<section class="panel" style="margin-top:15px">
+<h2>Affiliate partner efficiency · supplied recent activity</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Partner</th><th>Clicks</th><th>Conversions</th><th>Commission</th><th>Earnings</th><th>EPC</th></tr></thead>
+<tbody>
+<tr><td>ClickBank</td><td>11</td><td>1</td><td>45.0%</td><td>$89.55</td><td>$8.14</td></tr>
+<tr><td>ShareASale</td><td>5</td><td>1</td><td>10.0%</td><td>$18.75</td><td>$3.75</td></tr>
+<tr><td>Amazon Associates</td><td>34</td><td>3</td><td>4.0%</td><td>$12.60</td><td>$0.37</td></tr>
+</tbody></table></div>
+<p class="smallprint">50 clicks and 5 conversions are a small sample. EPC is descriptive, not a forecast. Verify conversion windows, refunds, attribution and commission eligibility before reallocating placements. Amazon link tracking still requires a repository-wide URL audit; this dashboard does not rewrite links.</p>
+</section>
+<section class="panel" style="margin-top:15px">
+<h2>Live connector status</h2>
+<div class="kpi-line"><span class="muted">Repository configuration</span><span class="status" id="configStatus">Checking…</span></div>
+<div class="kpi-line"><span class="muted">AdSense / GA4 live metrics</span><span class="status" id="liveStatus">Not verified</span></div>
+<div class="kpi-line"><span class="muted">Server-side financial ledger</span><span class="status">Not connected to this view</span></div>
+<p class="smallprint" id="connectorNote">Checking the public config file. No credentials or private account data are requested by this page.</p>
+</section>
+<footer class="footer">The Esthetics Hub Nairobi · Finance controls · Historical reference figures supplied by the owner</footer>
+</main>
+<script>
+(function(){
+'use strict';
+const defaults={monthlyRevenue:73.71,dailySpend:17.5,days:30,fx:129.96,pending:62.4,threshold:100,estimated:238.15,dailyRevenue:2.46};
+const ids={monthlyRevenue:'monthlyRevenueInput',dailySpend:'dailySpendInput',days:'daysInput',fx:'fxInput',pending:'pendingInput',threshold:'thresholdInput',estimated:'estimatedInput',dailyRevenue:'dailyRevenueInput'};
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
+const kes=n=>'KSh '+new Intl.NumberFormat('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+const num=k=>Math.max(0,Number($(ids[k]).value)||0);
+function values(){return Object.fromEntries(Object.keys(ids).map(k=>[k,num(k)]))}
+function setValues(v){Object.keys(ids).forEach(k=>$(ids[k]).value=v[k])}
+function update(){
+ const v=values(),spend=v.dailySpend*v.days,gap=v.monthlyRevenue-spend,coverage=spend?100*v.monthlyRevenue/spend:0,roi=spend?100*gap/spend:0,remaining=Math.max(0,v.threshold-v.pending),days=remaining===0?0:(v.dailyRevenue>0?Math.ceil(remaining/v.dailyRevenue):null);
+ $('annualRevenue').textContent=money(884.53);$('monthlyRevenue').textContent=money(v.monthlyRevenue);$('monthlyRevenueKes').textContent=kes(v.monthlyRevenue*v.fx)+' approx.';
+ $('pendingDisplay').textContent=money(v.pending);$('estimatedDisplay').textContent=money(v.estimated);$('thresholdDisplay').textContent=money(v.threshold);
+ $('monthlySpend').textContent=money(spend);$('monthlySpendKes').textContent=kes(spend*v.fx)+' approx.';
+ $('operatingGap').textContent=(gap<0?'−':'')+money(Math.abs(gap));$('operatingGapKes').textContent=kes(gap*v.fx)+' approx.';
+ $('calcSpend').textContent=money(spend);$('coverage').textContent=coverage.toFixed(1)+'%';
+ $('calcGap').textContent=(gap<0?'−':'')+money(Math.abs(gap));$('calcGap').className=gap<0?'negative':'positive';
+ $('roi').textContent=(roi<0?'−':'')+Math.abs(roi).toFixed(1)+'%';$('roi').className=roi<0?'negative':'positive';
+ $('breakEven').textContent=money(v.days?spend/v.days:0);$('payoutRemaining').textContent=money(remaining);
+ $('payoutDays').textContent=days===null?'Unavailable':days+' days';
+ if(days===null){$('payoutDate').textContent='Unavailable'}else{const d=new Date();d.setDate(d.getDate()+days);$('payoutDate').textContent=days===0?'Threshold reached':d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}
+}
+Object.values(ids).forEach(id=>$(id).addEventListener('input',update));
+$('saveBtn').addEventListener('click',()=>{try{localStorage.setItem('eh-finance-assumptions-v1',JSON.stringify(values()));$('saveStatus').textContent='Saved in this browser only. No remote accounts were changed.'}catch(e){$('saveStatus').textContent='Browser storage unavailable; values remain active until this page closes.'}});
+$('resetBtn').addEventListener('click',()=>{setValues(defaults);try{localStorage.removeItem('eh-finance-assumptions-v1')}catch(e){}update();$('saveStatus').textContent='Supplied baseline restored.'});
+$('exportBtn').addEventListener('click',()=>{const v=values(),rows=[['Metric','Value'],['Historical period','Dec 2024-Nov 2025'],['Monthly revenue USD',v.monthlyRevenue],['Daily ad spend USD',v.dailySpend],['Days per month',v.days],['Monthly ad spend USD',v.dailySpend*v.days],['Monthly operating gap USD',v.monthlyRevenue-v.dailySpend*v.days],['FX USD to KES',v.fx],['Pending balance USD',v.pending],['Estimated balance USD',v.estimated],['Payout threshold USD',v.threshold],['Daily revenue run rate USD',v.dailyRevenue]];const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='esthetics-hub-finance-summary.csv';a.click();URL.revokeObjectURL(url)});
+try{const saved=JSON.parse(localStorage.getItem('eh-finance-assumptions-v1')||'null');if(saved&&typeof saved==='object')setValues({...defaults,...saved})}catch(e){}
+update();
+fetch('config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Config HTTP '+r.status);return r.json()}).then(c=>{ $('configStatus').textContent='Loaded';const connected=!!(c&&c.metrics);$('liveStatus').textContent=connected?'Metrics object present':'Not configured';$('connectorNote').textContent=c.metrics_note||'Configuration loaded; live provider authentication still needs verification.';}).catch(()=>{$('configStatus').textContent='Unavailable';$('liveStatus').textContent='Not verified';$('connectorNote').textContent='The public configuration could not be read. Live provider metrics remain unverified.'});
+})();
+</script>
+</body>
+</html>
