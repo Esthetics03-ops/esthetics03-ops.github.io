@@ -28,6 +28,13 @@
 - Do not write payment credentials, Google service-account private keys, bank account details, or M-Pesa secrets to the repository.
 - Do not claim that a sync is live until the endpoint returns verified source data and the dashboard displays its last successful synchronization time.
 
+## Related repository and deployment risks
+
+- The current `server.js` ledger writes to a local `ledger.json` file. That is not a durable production datastore across container replacement or serverless instances; use a managed database or persistent storage before treating it as the canonical financial ledger.
+- The current `package.json` has no lockfile in the repository, while the consolidated CI workflow uses `npm ci`. The optimizer imports `cheerio` and `purgecss`, which are not declared in the current package manifest, and no ESLint configuration was found. CI will need dependency and test configuration repairs once the GitHub Actions runner starts.
+- The Google Ads workflow currently contains placeholder echo steps rather than a verified Google Ads API integration.
+- The public workflow source previously contained a hard-coded financial account identifier. The proposed security patch removes it from the current files; removal does not erase earlier commits from Git history.
+
 ## Current blocker
 
 The Google Sheets connection is not enabled in the available ChatGPT app connections, and the repository has no authenticated Sheets endpoint. Repository access alone does not authorize access to the spreadsheet. The actual sheet layout and service-account sharing must be confirmed before field mappings can be implemented safely.
