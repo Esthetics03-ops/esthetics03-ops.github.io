@@ -132,5 +132,49 @@ update();
 fetch('config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Config HTTP '+r.status);return r.json()}).then(c=>{ $('configStatus').textContent='Loaded';const connected=!!(c&&c.metrics);$('liveStatus').textContent=connected?'Metrics object present':'Not configured';$('connectorNote').textContent=c.metrics_note||'Configuration loaded; live provider authentication still needs verification.';}).catch(()=>{$('configStatus').textContent='Unavailable';$('liveStatus').textContent='Not verified';$('connectorNote').textContent='The public configuration could not be read. Live provider metrics remain unverified.'});
 })();
 </script>
+
+<script>
+/* Reconstructed finance snapshot: source is a historical PDF, never label it live. */
+(async function loadReconstructedFinanceSnapshot(){
+  const status=document.getElementById('saveStatus');
+  try {
+    const response=await fetch('data/finance-snapshot.json',{cache:'no-store'});
+    if(!response.ok) throw new Error('Finance snapshot HTTP '+response.status);
+    const data=await response.json();
+    const settings=data.settings||{};
+    const monthly=data.monthly_totals||{};
+    const fields={
+      monthlyRevenueInput:monthly.average_monthly_usd,
+      dailySpendInput:settings.daily_ad_spend_usd,
+      fxInput:settings.usd_to_kes,
+      pendingInput:settings.current_balance_usd,
+      thresholdInput:settings.payout_threshold_usd,
+      estimatedInput:settings.estimated_balance_usd
+    };
+    Object.entries(fields).forEach(([id,value])=>{
+      const el=document.getElementById(id);
+      if(el && Number.isFinite(Number(value))) el.value=Number(value);
+    });
+    ['monthlyRevenueInput','dailySpendInput','fxInput','pendingInput','thresholdInput','estimatedInput'].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el) el.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    const annual=document.getElementById('annualRevenue');
+    if(annual && Number.isFinite(Number(monthly.combined_usd))){
+      annual.textContent=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(monthly.combined_usd);
+    }
+    const note=document.querySelector('.notice');
+    if(note){
+      const stamp=settings.report_generated_at || data.source?.report_timestamp || 'date not supplied';
+      note.innerHTML='<strong>Historical snapshot loaded:</strong> '+(data.source?.historical_period||'period unavailable')+
+        '. Report timestamp: '+stamp+'. This is reconstructed PDF data, not live account data.';
+    }
+    if(status) status.textContent='Historical PDF snapshot loaded. Editable assumptions remain local to this browser.';
+  } catch(error) {
+    if(status) status.textContent='Historical finance snapshot could not be loaded; baseline values remain visible. '+error.message;
+  }
+})();
+</script>
+
 </body>
 </html>
