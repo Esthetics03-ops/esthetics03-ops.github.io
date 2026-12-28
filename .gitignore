@@ -13,6 +13,9 @@ google_ads_config.yaml
 *.db
 *.sqlite
 *.sqlite3
+ledger.json
+*.pem
+*.key
 /data/
 outputs/
 *.csv
