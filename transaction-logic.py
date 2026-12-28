@@ -7,7 +7,6 @@ app = Flask(__name__)
 # CONFIGURATION
 TARGET_GOAL = 300.00
 USER_NAME = "George Kutosi Ondimu"
-NCBA_ACC = "1003791648"
 
 # This variable would ideally be stored in a database (like Firebase or SQL)
 current_total_spend = 0.0
