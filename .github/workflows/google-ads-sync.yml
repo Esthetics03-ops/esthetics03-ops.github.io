@@ -15,7 +15,6 @@ jobs:
       - name: Sync Premium Script V23.1
         env:
           ADS_ACCOUNT_ID: "gkutosi95"
-          NCBA_ACCOUNT: "1003791648"
           TARGET_SPEND: 300.00
         run: |
           echo "Syncing script for George Kutosi Ondimu..."
