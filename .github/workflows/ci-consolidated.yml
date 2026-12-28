@@ -52,4 +52,4 @@ jobs:
           done
 
       - name: Check patch whitespace
-        run: git diff --check
+        run: git diff --check HEAD^ HEAD
